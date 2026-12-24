@@ -356,7 +356,8 @@
         
         .property-features {
             display: flex;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
             margin-bottom: 1.5rem;
             padding-bottom: 1.5rem;
             border-bottom: 1px solid #eee;
@@ -1544,6 +1545,12 @@
 
         .calendar-day.booked .calendar-day-number { text-decoration: line-through; }
 
+        .calendar-day.past {
+            background: #fafafa;
+            color: #bbb;
+            cursor: default;
+        }
+
         @media (max-width: 420px) {
             .calendar-container { padding: 0.75rem; }
             .calendar-day-header { font-size: 0.75rem; }
@@ -1632,6 +1639,10 @@
             .about-image {
                 height: 300px;
             }
+
+            .territory-highlights {
+                grid-template-columns: 1fr;
+            }
             
             .territory-content h3,
             .about-content h3 {
@@ -1661,6 +1672,17 @@
             
             .btn-booking {
                 width: 100%;
+            }
+        }
+        /* Telefoni stretti: evita che i titoli lunghi escano dallo schermo */
+        @media (max-width: 420px) {
+            .contact-content h2,
+            .territory-content h3,
+            .about-content h3 {
+                font-size: 1.6rem;
+                letter-spacing: 0;
+                overflow-wrap: break-word;
+                hyphens: auto;
             }
         }
     </style>
@@ -2502,6 +2524,7 @@
             
             // Days of month
             const availablePeriods = currentPropertyCalendar.availablePeriods || [];
+            const todayString = formatLocalDate(new Date());
             for (let day = 1; day <= daysInMonth; day++) {
                 const dayCell = document.createElement('div');
                 dayCell.className = 'calendar-day';
@@ -2526,7 +2549,10 @@
                     ? isDateAvailableFromSupabase(dateString, currentPropertyCalendar.id)
                     : isDateInAvailablePeriods(currentDate, availablePeriods);
 
-                if (isAvailable) {
+                if (dateString < todayString) {
+                    dayCell.classList.add('past');
+                    dayPrice.remove();
+                } else if (isAvailable) {
                     dayCell.classList.add('available');
                 } else {
                     dayCell.classList.add('booked');
@@ -2668,7 +2694,7 @@
             document.getElementById('summaryProperty').textContent = property.title;
             
             // Imposta il minimo di date (oggi)
-            const today = new Date().toISOString().split('T')[0];
+            const today = formatLocalDate(new Date());
             document.getElementById('checkInDate').min = today;
             document.getElementById('checkOutDate').min = today;
             
