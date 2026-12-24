@@ -359,7 +359,7 @@
         currentLocale = normalized;
         applyStaticTranslations();
         if (document.querySelector('[data-i18n-privacy]')) applyPrivacyTranslations();
-        window.dispatchEvent(new CustomEvent('sa-ruxi-locale-change', { detail: { locale: currentLocale } }));
+        window.dispatchEvent(new CustomEvent('guttihouse-locale-change', { detail: { locale: currentLocale } }));
     }
 
     function initLanguageSelector() {
@@ -379,7 +379,7 @@
         return new Intl.DateTimeFormat(localeCodes[currentLocale], options).format(new Date(year, month - 1, day));
     }
 
-    window.SaRuxiI18n = {
+    window.GuttiHouseI18n = {
         get locale() { return currentLocale; },
         translate,
         localizeContent,

@@ -1,6 +1,6 @@
 (function () {
     const localeCodes = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' };
-    const preferenceKey = 'sa-ruxi-language';
+    const preferenceKey = 'guttihouse-language';
     const translations = {
         it: {
             ui: {
@@ -365,7 +365,7 @@
         currentLocale = normalized;
         applyStaticTranslations();
         if (document.querySelector('[data-i18n-privacy]')) applyPrivacyTranslations();
-        window.dispatchEvent(new CustomEvent('sa-ruxi-locale-change', { detail: { locale: currentLocale } }));
+        window.dispatchEvent(new CustomEvent('guttihouse-locale-change', { detail: { locale: currentLocale } }));
     }
 
     function initLanguageSelector() {
@@ -385,7 +385,7 @@
         return new Intl.DateTimeFormat(localeCodes[currentLocale], options).format(new Date(year, month - 1, day));
     }
 
-    window.SaRuxiI18n = {
+    window.GuttiHouseI18n = {
         get locale() { return currentLocale; },
         translate,
         localizeContent,

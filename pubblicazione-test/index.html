@@ -1982,8 +1982,8 @@
     <script src="i18n.js"></script>
     
     <script>
-        window.SaRuxiI18n.applyStaticTranslations();
-        window.SaRuxiI18n.initLanguageSelector();
+        window.GuttiHouseI18n.applyStaticTranslations();
+        window.GuttiHouseI18n.initLanguageSelector();
 
         // FILTERS MODAL FUNCTIONS
         function openFiltersModal() {
@@ -2021,7 +2021,7 @@
         let currentGalleryIndex = 0;
 
         function localizeAndApplyLiveData(properties) {
-            let localizedProperties = window.SaRuxiI18n.localizeProperties(properties);
+            let localizedProperties = window.GuttiHouseI18n.localizeProperties(properties);
             if (liveBookingData?.properties) {
                 localizedProperties = localizedProperties.map(property => {
                     const bookingProperty = liveBookingData.properties.find(item => item.id === property.id);
@@ -2044,7 +2044,7 @@
                 price: document.getElementById('filterPrice').value,
                 bedrooms: document.getElementById('filterBedrooms').value
             } : null;
-            const data = window.SaRuxiI18n.localizeContent(sourceContent);
+            const data = window.GuttiHouseI18n.localizeContent(sourceContent);
             populatePageTitle(data.pageTitle);
             populateNavigation(data.header);
             populateHeader(data.header);
@@ -2065,7 +2065,7 @@
             }
         }
 
-        window.addEventListener('sa-ruxi-locale-change', () => {
+        window.addEventListener('guttihouse-locale-change', () => {
             populateLocalizedContent(true);
             if (sourceProperties.length) {
                 allProperties = localizeAndApplyLiveData(sourceProperties);
@@ -2074,8 +2074,8 @@
             if (propertiesLoadFailed) {
                 const emptyTitle = document.querySelector('#propertiesGrid .empty-state h3');
                 const emptyMessage = document.querySelector('#propertiesGrid .empty-state p');
-                if (emptyTitle) emptyTitle.textContent = window.SaRuxiI18n.translate('ui.loadError');
-                if (emptyMessage) emptyMessage.textContent = window.SaRuxiI18n.translate('ui.loadErrorHelp');
+                if (emptyTitle) emptyTitle.textContent = window.GuttiHouseI18n.translate('ui.loadError');
+                if (emptyMessage) emptyMessage.textContent = window.GuttiHouseI18n.translate('ui.loadErrorHelp');
             }
             if (currentPropertyCalendar && document.getElementById('propertyModal').classList.contains('active')) {
                 openPropertyModal(currentPropertyCalendar.id);
@@ -2111,8 +2111,8 @@
                 renderProperties([]);
                 const emptyTitle = document.querySelector('#propertiesGrid .empty-state h3');
                 const emptyMessage = document.querySelector('#propertiesGrid .empty-state p');
-                if (emptyTitle) emptyTitle.textContent = window.SaRuxiI18n.translate('ui.loadError');
-                if (emptyMessage) emptyMessage.textContent = window.SaRuxiI18n.translate('ui.loadErrorHelp');
+                if (emptyTitle) emptyTitle.textContent = window.GuttiHouseI18n.translate('ui.loadError');
+                if (emptyMessage) emptyMessage.textContent = window.GuttiHouseI18n.translate('ui.loadErrorHelp');
             }
         );
 
@@ -2171,15 +2171,15 @@
         function renderProperties(properties) {
             const grid = document.getElementById('propertiesGrid');
             const resultsInfo = document.getElementById('resultsInfo');
-            resultsInfo.textContent = window.SaRuxiI18n.translate(properties.length === 1 ? 'ui.resultOne' : 'ui.results', { count: properties.length });
+            resultsInfo.textContent = window.GuttiHouseI18n.translate(properties.length === 1 ? 'ui.resultOne' : 'ui.results', { count: properties.length });
             
             if (properties.length === 0) {
                 grid.innerHTML = `
                     <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
                         <div class="empty-state">
                             <i class="fas fa-search"></i>
-                            <h3>${window.SaRuxiI18n.translate('ui.noProperties')}</h3>
-                            <p>${window.SaRuxiI18n.translate('ui.noPropertiesHelp')}</p>
+                            <h3>${window.GuttiHouseI18n.translate('ui.noProperties')}</h3>
+                            <p>${window.GuttiHouseI18n.translate('ui.noPropertiesHelp')}</p>
                         </div>
                     </div>
                 `;
@@ -2202,19 +2202,19 @@
                             <div class="property-features">
                                 <div class="feature">
                                     <div class="feature-icon"><i class="fas fa-bed"></i></div>
-                                    <div class="feature-value">${window.SaRuxiI18n.translate(prop.bedrooms === 1 ? 'ui.cardBedroom' : 'ui.cardBedrooms', { count: prop.bedrooms })}</div>
+                                    <div class="feature-value">${window.GuttiHouseI18n.translate(prop.bedrooms === 1 ? 'ui.cardBedroom' : 'ui.cardBedrooms', { count: prop.bedrooms })}</div>
                                 </div>
                                 <div class="feature">
                                     <div class="feature-icon"><i class="fas fa-users"></i></div>
-                                    <div class="feature-value">${window.SaRuxiI18n.translate(prop.guests === 1 ? 'ui.cardGuest' : 'ui.cardGuests', { count: prop.guests })}</div>
+                                    <div class="feature-value">${window.GuttiHouseI18n.translate(prop.guests === 1 ? 'ui.cardGuest' : 'ui.cardGuests', { count: prop.guests })}</div>
                                 </div>
                                 <div class="feature">
                                     <div class="feature-icon"><i class="fas fa-bath"></i></div>
-                                    <div class="feature-value">${window.SaRuxiI18n.translate(prop.bathrooms === 1 ? 'ui.cardBathroom' : 'ui.cardBathrooms', { count: prop.bathrooms })}</div>
+                                    <div class="feature-value">${window.GuttiHouseI18n.translate(prop.bathrooms === 1 ? 'ui.cardBathroom' : 'ui.cardBathrooms', { count: prop.bathrooms })}</div>
                                 </div>
                             </div>
-                            <div class="property-price">${window.SaRuxiI18n.formatNumber(prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.SaRuxiI18n.translate('ui.nightUnit')}</span></div>
-                            <button class="btn btn-view" onclick="openModalWithoutPropagation(event, '${prop.id}')">${window.SaRuxiI18n.translate('ui.details')}</button>
+                            <div class="property-price">${window.GuttiHouseI18n.formatNumber(prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.GuttiHouseI18n.translate('ui.nightUnit')}</span></div>
+                            <button class="btn btn-view" onclick="openModalWithoutPropagation(event, '${prop.id}')">${window.GuttiHouseI18n.translate('ui.details')}</button>
                         </div>
                     </div>
                 </div>
@@ -2275,7 +2275,7 @@
             currentGalleryImages.forEach((img, index) => {
                 const thumb = document.createElement('div');
                 thumb.className = `gallery-thumb ${index === 0 ? 'active' : ''}`;
-                thumb.innerHTML = `<img src="${getThumbnailSource(img)}" alt="${window.SaRuxiI18n.translate('ui.photoNumber', { number: index + 1 })}" loading="lazy" decoding="async">`;
+                thumb.innerHTML = `<img src="${getThumbnailSource(img)}" alt="${window.GuttiHouseI18n.translate('ui.photoNumber', { number: index + 1 })}" loading="lazy" decoding="async">`;
                 thumb.onclick = () => changeImage(img, index);
                 thumbsContainer.appendChild(thumb);
             });
@@ -2286,7 +2286,7 @@
             modalDescription.textContent = property.description;
             modalDescription.classList.add('modal-description-collapsed');
             descriptionToggle.hidden = property.description.length <= 280;
-            descriptionToggle.textContent = window.SaRuxiI18n.translate('ui.readMore');
+            descriptionToggle.textContent = window.GuttiHouseI18n.translate('ui.readMore');
             descriptionToggle.setAttribute('aria-expanded', 'false');
             
             // Location Info
@@ -2317,10 +2317,10 @@
             mapIframe.src = `https://www.google.com/maps?${mapParams.toString()}`;
             
             // Price
-            document.getElementById('modalPrice').textContent = window.SaRuxiI18n.formatNumber(property.price);
+            document.getElementById('modalPrice').textContent = window.GuttiHouseI18n.formatNumber(property.price);
             
             // Minimum Stay
-            document.getElementById('minimumStayInfo').textContent = `${property.minimumStay || 3} ${window.SaRuxiI18n.translate('ui.nights')}`;
+            document.getElementById('minimumStayInfo').textContent = `${property.minimumStay || 3} ${window.GuttiHouseI18n.translate('ui.nights')}`;
             
             // Calendar
             currentPropertyCalendar = property;
@@ -2340,7 +2340,7 @@
 
             modalDescription.classList.toggle('modal-description-collapsed', isExpanded);
             descriptionToggle.setAttribute('aria-expanded', String(!isExpanded));
-            descriptionToggle.textContent = window.SaRuxiI18n.translate(isExpanded ? 'ui.readMore' : 'ui.showLess');
+            descriptionToggle.textContent = window.GuttiHouseI18n.translate(isExpanded ? 'ui.readMore' : 'ui.showLess');
         }
 
         // CALENDAR VARIABLES & FUNCTIONS
@@ -2383,13 +2383,13 @@
                     ? new Date(liveBookingData.updatedAt).toLocaleString('it-IT')
                     : null;
                 status.textContent = cachedAt
-                    ? window.SaRuxiI18n.translate('ui.calendarUnavailable', { date: cachedAt })
-                    : window.SaRuxiI18n.translate('ui.calendarUnavailableNoCache');
+                    ? window.GuttiHouseI18n.translate('ui.calendarUnavailable', { date: cachedAt })
+                    : window.GuttiHouseI18n.translate('ui.calendarUnavailableNoCache');
                 return;
             }
 
-            status.textContent = window.SaRuxiI18n.translate('ui.calendarUpdated', {
-                date: new Date(liveBookingData.updatedAt).toLocaleString(window.SaRuxiI18n.locale)
+            status.textContent = window.GuttiHouseI18n.translate('ui.calendarUpdated', {
+                date: new Date(liveBookingData.updatedAt).toLocaleString(window.GuttiHouseI18n.locale)
             });
         }
 
@@ -2400,7 +2400,7 @@
             const month = currentCalendarMonth.getMonth();
             
             // Update header
-            const monthName = new Intl.DateTimeFormat(window.SaRuxiI18n.locale, { month: 'long' })
+            const monthName = new Intl.DateTimeFormat(window.GuttiHouseI18n.locale, { month: 'long' })
                 .format(new Date(year, month, 1));
             document.getElementById('calendarMonth').textContent = `${monthName} ${year}`;
             
@@ -2414,7 +2414,7 @@
             
             // Day headers
             const dayHeaders = Array.from({ length: 7 }, (_, index) =>
-                new Intl.DateTimeFormat(window.SaRuxiI18n.locale, { weekday: 'short' })
+                new Intl.DateTimeFormat(window.GuttiHouseI18n.locale, { weekday: 'short' })
                     .format(new Date(2025, 0, 6 + index))
             );
             dayHeaders.forEach(day => {
@@ -2486,7 +2486,7 @@
             currentGalleryIndex = (index + currentGalleryImages.length) % currentGalleryImages.length;
             const image = document.getElementById('lightboxImage');
             image.src = currentGalleryImages[currentGalleryIndex];
-            image.alt = `${document.getElementById('modalTitle').textContent} - ${window.SaRuxiI18n.translate('ui.photoNumber', { number: currentGalleryIndex + 1 })}`;
+            image.alt = `${document.getElementById('modalTitle').textContent} - ${window.GuttiHouseI18n.translate('ui.photoNumber', { number: currentGalleryIndex + 1 })}`;
             document.getElementById('lightboxCounter').textContent = `${currentGalleryIndex + 1} / ${currentGalleryImages.length}`;
             changeImage(currentGalleryImages[currentGalleryIndex], currentGalleryIndex);
         }
@@ -2602,8 +2602,8 @@
             const checkInDate = document.getElementById('checkInDate').value;
             const checkOutDate = document.getElementById('checkOutDate').value;
             
-            document.getElementById('summaryCheckIn').textContent = window.SaRuxiI18n.formatDate(checkInDate) || '-';
-            document.getElementById('summaryCheckOut').textContent = window.SaRuxiI18n.formatDate(checkOutDate) || '-';
+            document.getElementById('summaryCheckIn').textContent = window.GuttiHouseI18n.formatDate(checkInDate) || '-';
+            document.getElementById('summaryCheckOut').textContent = window.GuttiHouseI18n.formatDate(checkOutDate) || '-';
 
             if (!checkInDate || !checkOutDate) {
                 document.getElementById('summaryNights').textContent = '-';
@@ -2638,8 +2638,8 @@
             const averagePrice = Math.round(totalPrice / nights);
 
             document.getElementById('summaryNights').textContent = nights;
-            document.getElementById('summaryPricePerNight').textContent = window.SaRuxiI18n.formatNumber(averagePrice);
-            document.getElementById('summaryTotal').textContent = window.SaRuxiI18n.formatNumber(totalPrice);
+            document.getElementById('summaryPricePerNight').textContent = window.GuttiHouseI18n.formatNumber(averagePrice);
+            document.getElementById('summaryTotal').textContent = window.GuttiHouseI18n.formatNumber(totalPrice);
         }
 
         async function submitBooking(event) {
@@ -2647,13 +2647,13 @@
 
             // Verifica che EmailJS sia caricato
             if (typeof emailjs === 'undefined') {
-                alert(window.SaRuxiI18n.translate('ui.emailUnavailable'));
+                alert(window.GuttiHouseI18n.translate('ui.emailUnavailable'));
                 console.error('EmailJS non è disponibile', typeof emailjs);
                 return;
             }
 
             if (!currentBookingProperty) {
-                alert(window.SaRuxiI18n.translate('ui.propertyUnavailable'));
+                alert(window.GuttiHouseI18n.translate('ui.propertyUnavailable'));
                 return;
             }
 
@@ -2666,25 +2666,25 @@
             const guestMessage = document.getElementById('guestMessage').value;
 
             if (!guestName || !guestEmail || !guestPhone || !checkInDate || !checkOutDate || !guestCount) {
-                alert(window.SaRuxiI18n.translate('ui.requiredFields'));
+                alert(window.GuttiHouseI18n.translate('ui.requiredFields'));
                 return;
             }
 
             const checkIn = new Date(checkInDate);
             const checkOut = new Date(checkOutDate);
             if (checkOut <= checkIn) {
-                alert(window.SaRuxiI18n.translate('ui.invalidDates'));
+                alert(window.GuttiHouseI18n.translate('ui.invalidDates'));
                 return;
             }
             const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
             const minimumStay = currentBookingProperty.minimumStay || 3;
             const maximumStay = currentBookingProperty.maximumStay || null;
             if (nights < minimumStay) {
-                alert(window.SaRuxiI18n.translate('ui.minStayError', { count: minimumStay }));
+                alert(window.GuttiHouseI18n.translate('ui.minStayError', { count: minimumStay }));
                 return;
             }
             if (maximumStay !== null && nights > maximumStay) {
-                alert(window.SaRuxiI18n.translate('ui.maxStayError', { count: maximumStay }));
+                alert(window.GuttiHouseI18n.translate('ui.maxStayError', { count: maximumStay }));
                 return;
             }
 
@@ -2702,7 +2702,7 @@
                 // Disabilita il pulsante durante l'invio
                 const submitBtn = document.querySelector('.btn-booking-submit');
                 submitBtn.disabled = true;
-                submitBtn.textContent = window.SaRuxiI18n.translate('ui.sending');
+                submitBtn.textContent = window.GuttiHouseI18n.translate('ui.sending');
 
                 // Prepara i parametri per EmailJS
                 const templateParams = {
@@ -2712,10 +2712,10 @@
                     guest_phone: guestPhone,
                     guest_count: guestCount,
                     property_name: currentBookingProperty.title,
-                    check_in: window.SaRuxiI18n.formatDate(checkInDate),
-                    check_out: window.SaRuxiI18n.formatDate(checkOutDate),
+                    check_in: window.GuttiHouseI18n.formatDate(checkInDate),
+                    check_out: window.GuttiHouseI18n.formatDate(checkOutDate),
                     nights: nights,
-                    total_price: window.SaRuxiI18n.formatNumber(totalPrice, { style: 'currency', currency: 'EUR' }),
+                    total_price: window.GuttiHouseI18n.formatNumber(totalPrice, { style: 'currency', currency: 'EUR' }),
                     guest_message: guestMessage
                 };
 
@@ -2723,19 +2723,19 @@
                 await emailjs.send('service_p5bmwef', 'template_tb0wosf', templateParams);
 
                 // Mostra messaggio di successo
-                alert(window.SaRuxiI18n.translate('ui.requestSent', { email: guestEmail }));
+                alert(window.GuttiHouseI18n.translate('ui.requestSent', { email: guestEmail }));
 
                 // Chiudi il modal e resetta il form
                 closeBookingModal();
                 document.getElementById('bookingForm').reset();
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fas fa-check"></i> <span>${window.SaRuxiI18n.translate('ui.sendRequest')}</span>`;
+                submitBtn.innerHTML = `<i class="fas fa-check"></i> <span>${window.GuttiHouseI18n.translate('ui.sendRequest')}</span>`;
             } catch (error) {
                 console.error('Errore nell\'invio:', error);
-                alert(window.SaRuxiI18n.translate('ui.requestError', { email: 'gianluca.collu95@gmail.com' }));
+                alert(window.GuttiHouseI18n.translate('ui.requestError', { email: 'gianluca.collu95@gmail.com' }));
                 const submitBtn = document.querySelector('.btn-booking-submit');
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fas fa-check"></i> <span>${window.SaRuxiI18n.translate('ui.sendRequest')}</span>`;
+                submitBtn.innerHTML = `<i class="fas fa-check"></i> <span>${window.GuttiHouseI18n.translate('ui.sendRequest')}</span>`;
             }
         }
 
@@ -2767,7 +2767,7 @@
             
             const footerCopyright = document.getElementById('footerCopyright');
             if (footerCopyright) {
-                footerCopyright.textContent = `© ${new Date().getFullYear()} ${footerData.company} - ${footerData.tagline}. ${window.SaRuxiI18n.translate('ui.rightsReserved')}`;
+                footerCopyright.textContent = `© ${new Date().getFullYear()} ${footerData.company} - ${footerData.tagline}. ${window.GuttiHouseI18n.translate('ui.rightsReserved')}`;
             }
         }
 
