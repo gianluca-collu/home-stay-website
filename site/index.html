@@ -2835,7 +2835,10 @@
             const brandName = document.querySelector('.navbar-brand');
             if (brandName) {
                 brandName.textContent = '';
-                brandName.innerHTML = `${headerData.brandName.split(' ')[0]} <span>${headerData.brandName.split(' ')[1]}</span>`;
+                const [brandFirstWord, ...brandOtherWords] = headerData.brandName.split(' ');
+                brandName.innerHTML = brandOtherWords.length
+                    ? `${brandFirstWord} <span>${brandOtherWords.join(' ')}</span>`
+                    : brandFirstWord;
             }
         }
 
