@@ -21,7 +21,8 @@
         header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px 0; border-bottom: 1px solid var(--line); }
         header a, footer a { color: var(--accent); }
         .language-switcher { display: flex; align-items: center; gap: 4px; }
-        .language-button { min-width: 42px; height: 36px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .language-flag { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); }
+        .language-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 5px; min-width: 42px; height: 36px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
         .language-button:hover, .language-button:focus-visible, .language-button.is-active { border-color: var(--accent); outline: none; }
         .language-button.is-active { background: #f1eee7; }
         main { padding: 48px 0 64px; }
@@ -43,10 +44,10 @@
     <header>
         <a href="index.html">GuttiHouse</a>
         <div class="language-switcher" role="group" aria-label="Lingua" data-i18n-aria-label="ui.language">
-            <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano">IT</button>
-            <button class="language-button" type="button" data-locale="en" aria-label="English" title="English">EN</button>
-            <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français">FR</button>
-            <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch">DE</button>
+            <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano"><img class="language-flag" src="assets/flags/it.svg" alt="">IT</button>
+            <button class="language-button" type="button" data-locale="en" aria-label="English" title="English"><img class="language-flag" src="assets/flags/gb.svg" alt="">EN</button>
+            <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français"><img class="language-flag" src="assets/flags/fr.svg" alt="">FR</button>
+            <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch"><img class="language-flag" src="assets/flags/de.svg" alt="">DE</button>
         </div>
     </header>
     <main>

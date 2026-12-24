@@ -67,6 +67,40 @@
             color: #c9a961;
         }
 
+        .navbar-brand::before {
+            content: '';
+            display: inline-block;
+            width: 1.5em;
+            height: 1.5em;
+            margin-right: 0.4em;
+            vertical-align: -0.45em;
+            background: url('assets/brand-mark.svg') center / contain no-repeat;
+        }
+
+        .language-flag {
+            width: 22px;
+            height: 15px;
+            border-radius: 2px;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+        }
+
+        .nav-icon svg {
+            display: block;
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: #b08f4a;
+            stroke-width: 1.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover .nav-icon svg,
+        .nav-link:focus-visible .nav-icon svg {
+            transform: translateY(-3px);
+        }
+
         .language-switcher {
             display: flex;
             align-items: center;
@@ -105,9 +139,14 @@
         }
 
         .nav-link {
-            font-size: 1rem;
-            font-weight: 500;
-            margin-left: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 0.95rem;
+            margin-left: 1.25rem;
+            white-space: nowrap;
             color: #333 !important;
             transition: all 0.3s ease;
             position: relative;
@@ -608,18 +647,8 @@
             color: #c9a961;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero {
-                background-image: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%),
-                    url('fotos/website/copertina-mobile.jpg');
-            }
-
-            .contact-section {
-                background-image: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.8) 100%),
-                    url('fotos/website/contact-mobile.jpg');
-            }
-
+        /* Header compatto: menu a scomparsa */
+        @media (max-width: 1199.98px) {
             .navbar > .container {
                 flex-wrap: wrap;
             }
@@ -646,6 +675,24 @@
             .navbar-collapse {
                 order: 3;
                 flex-basis: 100%;
+            }
+
+            .nav-link {
+                flex-direction: row;
+                gap: 0.75rem;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                background-image: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%),
+                    url('fotos/website/copertina-mobile.jpg');
+            }
+
+            .contact-section {
+                background-image: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.8) 100%),
+                    url('fotos/website/contact-mobile.jpg');
             }
 
             .filter-button-container {
@@ -1622,7 +1669,7 @@
     
     <!-- HEADER & NAVIGATION -->
     <header>
-        <nav class="navbar navbar-expand-lg">
+        <nav class="navbar navbar-expand-xl">
             <div class="container">
                 <a class="navbar-brand" href="#home">GuttiHouse</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -1633,10 +1680,10 @@
                     </ul>
                 </div>
                 <div class="language-switcher" role="group" aria-label="Lingua" data-i18n-aria-label="ui.language">
-                    <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano">IT</button>
-                    <button class="language-button" type="button" data-locale="en" aria-label="English" title="English">EN</button>
-                    <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français">FR</button>
-                    <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch">DE</button>
+                    <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano"><img class="language-flag" src="assets/flags/it.svg" alt="">IT</button>
+                    <button class="language-button" type="button" data-locale="en" aria-label="English" title="English"><img class="language-flag" src="assets/flags/gb.svg" alt="">EN</button>
+                    <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français"><img class="language-flag" src="assets/flags/fr.svg" alt="">FR</button>
+                    <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch"><img class="language-flag" src="assets/flags/de.svg" alt="">DE</button>
                 </div>
             </div>
         </nav>
@@ -2808,11 +2855,23 @@
         function populateNavigation(headerData) {
             if (!headerData || !headerData.navigation) return;
             
+            const navIcons = {
+                // sole sul mare
+                '#home': '<path d="M6.5 15a5.5 5.5 0 0 1 11 0M12 4v2.5M5 8l1.7 1.7M19 8l-1.7 1.7M2 15h2M20 15h2M3 19q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0"/>',
+                // chiave antica
+                '#case': '<circle cx="7" cy="12" r="4.5"/><circle cx="7" cy="12" r="1.5"/><path d="M11.5 12H22M18 12v4M21.5 12v3"/>',
+                // nuraghe
+                '#territorio': '<path d="M2 21h20M4.5 21L7 5h10l2.5 16M6.5 5V3h2v1h2V3h3v1h2V3h2v2M6.4 9h11.2M5.7 13.5h12.6M10 21v-2.5a2 2 0 0 1 4 0V21M10 9v4.5M14 5v4"/>',
+                // moka
+                '#about': '<path d="M7.5 4h8.5l-1.7 7H9.2L7.5 4M9.2 11v2h5.1v-2M9.2 13L7 21.5h9.5L14.3 13M16 5.5h3.5L18 10h-3M11.7 4V2.5M11.7 13v8.5"/>',
+                // telefono
+                '#contatti': '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2C10.2 21 3 13.800 3 5a2 2 0 0 1 2-2z"/>'
+            };
             const navbarMenu = document.getElementById('navbarMenu');
             if (navbarMenu) {
                 navbarMenu.innerHTML = headerData.navigation.map(nav => `
                     <li class="nav-item">
-                        <a class="nav-link" href="${nav.href}">${nav.label}</a>
+                        <a class="nav-link" href="${nav.href}"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${navIcons[nav.href] || ''}</svg></span>${nav.label}</a>
                     </li>
                 `).join('');
             }
