@@ -43,7 +43,7 @@
     "paragraphs": [
       "La Sardegna è una terra unica: conserva un'anima autentica, fatta di paesaggi straordinari, tradizioni profonde e un ritmo di vita che invita a riscoprire il piacere delle cose semplici.",
       "Da questo legame nasce il mio progetto: offrire alloggi accoglienti e un'ospitalità attenta, che metta al centro gli ospiti e rispetti i luoghi e i ritmi dell'isola.",
-      "Il mio impegno è aiutare chi sceglie i miei alloggi a scoprire la Sardegna oltre le spiagge: i paesaggi naturali, le tradizioni e i suoi sapori. Vivo l'isola tutto l'anno e consiglio ai miei ospiti luoghi e attrazioni selezionate personalmente, anche al di fuori degli itinerari più conosciuti.",
+      "Il mio impegno è aiutare chi sceglie i miei alloggi a scoprire la Sardegna oltre le spiagge: i paesaggi naturali, le tradizioni e i suoi sapori. Vivo l'isola tutto l'anno e consiglio ai miei ospiti luoghi e attrazioni selezionati personalmente, anche al di fuori degli itinerari più conosciuti.",
       "Ogni soggiorno dovrebbe essere un'occasione per rallentare, lasciarsi alle spalle la quotidianità e ritrovare il proprio tempo. Senza fretta, senza programmi obbligati, con la libertà di sentirsi semplicemente nel posto giusto.",
       "Perché, in fondo, il vero lusso non è soltanto il luogo in cui soggiorniamo, ma il calore di sentirsi a casa."
     ],
@@ -54,7 +54,7 @@
     "description": "",
     "imageUrl": "fotos/website/DJI_20260615150747_0090_D.jpg",
     "mainTitle": "Tramonti sul mare indimenticabili",
-    "mainDescription": "Il mare di Villasimius e del Sud Sardegna come filo conduttore: tutti gli alloggi godono di una fantastica vista che si affaccia sul mare. Oltre alle bellissime spiagge di Villasimius, puoi scoprire Cagliari e la sua antica storia archeologica e culturale, un'escursione culturale, una cena tipica in agriturismo o chiudere la giornata con una passeggiata al tramonto.",
+    "mainDescription": "Il mare di Villasimius e del Sud Sardegna come filo conduttore: tutti gli alloggi godono di una fantastica vista sul mare. Oltre alle bellissime spiagge di Villasimius, puoi scoprire Cagliari e la sua antica storia archeologica e culturale, fare un'escursione culturale, gustare una cena tipica in agriturismo o chiudere la giornata con una passeggiata al tramonto.",
     "highlights": [
       {
         "icon": "fas fa-water",
@@ -74,7 +74,7 @@
       {
         "icon": "fas fa-sun",
         "title": "Enogastronomia",
-        "description": "Scopri gli agriturismi dove puoi assaporare la cucina tradizionale sarda e i vini locali; a Cagliari, lasciati tentare dalle specialità di mare e dai piatti seafood."
+        "description": "Scopri gli agriturismi dove puoi assaporare la cucina tradizionale sarda e i vini locali; a Cagliari, lasciati tentare dalle specialità di mare."
       }
     ],
     "regions": [

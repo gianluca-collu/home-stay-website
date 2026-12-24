@@ -156,8 +156,8 @@
             showNotice(`Aggiunte ${addedCount} date alla selezione. Le date prenotate sono escluse.`, 'success');
         } else {
             showNotice(availableCount
-                ? 'Le date disponibili di questi mesi erano gia selezionate.'
-                : 'I mesi selezionati contengono solo date gia prenotate.');
+                ? 'Le date disponibili di questi mesi erano già selezionate.'
+                : 'I mesi selezionati contengono solo date già prenotate.');
         }
     }
 
@@ -466,7 +466,7 @@
         const minimumStay = Number(elements.minimumStay.value);
         const maximumStay = elements.maximumStay.value === '' ? null : Number(elements.maximumStay.value);
         if (maximumStay !== null && maximumStay < minimumStay) {
-            showNotice('Il soggiorno massimo non puo essere inferiore al minimo.', 'error');
+            showNotice('Il soggiorno massimo non può essere inferiore al minimo.', 'error');
             return;
         }
         const { error } = await client.from('booking_properties').update({
