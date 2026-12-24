@@ -1,7 +1,7 @@
 {
-  "pageTitle": "Sa Ruxi Stay | Case vacanza nel Sud Sardegna",
+  "pageTitle": "GuttiHouse | Case vacanza nel Sud Sardegna",
   "header": {
-    "brandName": "Sa Ruxi Stay",
+    "brandName": "GuttiHouse",
     "navigation": [
       {
         "label": "Home",
@@ -39,7 +39,7 @@
     "title": "Chi Sono",
     "subtitle": "Un progetto di Gianluca Collu",
     "mainTitle": "La mia idea di ospitalità",
-    "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop",
+    "imageUrl": "fotos/website/contact-desktop.jpg",
     "paragraphs": [
       "La Sardegna è una terra unica: conserva un'anima autentica, fatta di paesaggi straordinari, tradizioni profonde e un ritmo di vita che invita a riscoprire il piacere delle cose semplici.",
       "Da questo legame nasce il mio progetto: offrire alloggi accoglienti e un'ospitalità attenta, che metta al centro gli ospiti e rispetti i luoghi e i ritmi dell'isola.",
@@ -149,7 +149,7 @@
     }
   },
   "footer": {
-    "company": "Sa Ruxi Stay",
+    "company": "GuttiHouse",
     "tagline": "Un progetto di Gianluca Collu",
     "contact": {
       "email": "gianluca.collu95@gmail.com",

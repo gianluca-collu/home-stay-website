@@ -36,6 +36,6 @@ Open `site/admin/admin.html`, sign in, and configure each property's open period
 
 ## Current fallback behavior
 
-When Supabase is available, the public site reads current prices and availability from it and stores the last successful response in that visitor's browser. If Supabase is temporarily unavailable, returning visitors see that cached copy with a warning; a first-time visitor falls back to the existing static files, also with a warning. EmailJS remains independent, so an information request can still reach the owner by email, but it will not be recorded in Supabase until the database is available.
+When Supabase is available, the public site reads current prices and availability from it without persisting that response in the visitor's browser. If Supabase is temporarily unavailable, the site falls back to the existing static files and shows a warning. EmailJS remains independent, so an information request can still reach the owner by email, but it will not be recorded in Supabase until the database is available.
 
 The Free plan has no downloadable database backups. Export the database periodically before treating it as the sole record of confirmed bookings.

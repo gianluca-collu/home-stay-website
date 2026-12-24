@@ -3,18 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Scopri ville e alloggi a Porto Sa Ruxi e Cagliari. Sa Ruxi Stay ti aiuta a trovare il soggiorno ideale per esplorare le spiagge e il sud della Sardegna.">
+    <meta name="description" content="Scopri ville e alloggi a Porto Sa Ruxi e Cagliari. GuttiHouse ti aiuta a trovare il soggiorno ideale per esplorare le spiagge e il sud della Sardegna.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://saruxi.netlify.app/">
-    <title>Sa Ruxi Stay | Case vacanza nel Sud Sardegna</title>
+    <title>GuttiHouse | Case vacanza nel Sud Sardegna</title>
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.3.2/css/flag-icons.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
     <!-- EmailJS - File locale (non CDN) -->
     <script src="assets/js/emailjs.min.js"></script>
     
@@ -36,13 +33,13 @@
         }
         
         body {
-            font-family: 'Lato', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             color: #333;
             line-height: 1.6;
         }
         
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-weight: 700;
             letter-spacing: 1px;
         }
@@ -60,7 +57,7 @@
         
         .navbar-brand {
             font-size: 1.8rem;
-            font-family: 'Playfair Display', serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-weight: 700;
             color: #1a1a1a !important;
             letter-spacing: 2px;
@@ -107,13 +104,6 @@
             background: #f7f2e7;
         }
 
-        .language-flag.fi {
-            width: 1.2rem;
-            height: 0.9rem;
-            font-size: 1rem;
-            line-height: 1;
-        }
-        
         .nav-link {
             font-size: 1rem;
             font-weight: 500;
@@ -142,7 +132,7 @@
         .hero {
             height: 100vh;
             background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%), 
-                        url('fotos/website/hero-desktop.jpg') center/cover;
+                        url('fotos/website/copertina-desktop.jpg') center/cover;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -309,6 +299,13 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+        }
+
+        .property-cin {
+            margin: -0.5rem 0 0.75rem;
+            color: #555;
+            font-size: 0.82rem;
+            overflow-wrap: anywhere;
         }
         
         .property-desc {
@@ -512,7 +509,7 @@
             padding: 0.75rem;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Lato', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 0.95rem;
             transition: all 0.3s ease;
             color: #333;
@@ -615,7 +612,7 @@
         @media (max-width: 768px) {
             .hero {
                 background-image: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%),
-                    url('fotos/website/hero-mobile.jpg');
+                    url('fotos/website/copertina-mobile.jpg');
             }
 
             .contact-section {
@@ -878,8 +875,7 @@
             font-size: 0.95rem;
         }
 
-        .footer-privacy-link,
-        .privacy-consent a {
+        .footer-privacy-link {
             color: #d7bd82;
             text-decoration: underline;
             text-underline-offset: 3px;
@@ -1219,16 +1215,15 @@
         
         .map-container {
             width: 100%;
-            height: 300px;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #eee;
+            min-height: 0;
         }
         
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .map-container a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #806735;
+            font-weight: 700;
         }
         
         /* Pricing & CTA */
@@ -1298,7 +1293,7 @@
             padding: 0.8rem;
             border: 1px solid #ddd;
             border-radius: 4px;
-            font-family: 'Lato', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1rem;
             transition: all 0.3s ease;
         }
@@ -1308,29 +1303,6 @@
             outline: none;
             border-color: #c9a961;
             box-shadow: 0 0 5px rgba(201, 169, 97, 0.3);
-        }
-
-        .privacy-consent {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.65rem;
-            margin: 1.25rem 0;
-            color: #555;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .privacy-consent input {
-            flex: 0 0 18px;
-            width: 18px;
-            height: 18px;
-            margin-top: 0.15rem;
-            accent-color: #c9a961;
-        }
-
-        .privacy-consent label {
-            margin: 0;
-            font-weight: 400;
         }
 
         .privacy-helper {
@@ -1402,7 +1374,7 @@
         }
 
         .availability-section h3 {
-            font-family: 'Playfair Display', serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: 1.8rem;
             color: #1a1a1a;
             margin-bottom: 2rem;
@@ -1428,7 +1400,7 @@
         }
 
         .calendar-header h4 {
-            font-family: 'Playfair Display', serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: 1.3rem;
             color: #1a1a1a;
             margin: 0;
@@ -1652,7 +1624,7 @@
     <header>
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand" href="#home">Sa Ruxi Stay</a>
+                <a class="navbar-brand" href="#home">GuttiHouse</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -1661,10 +1633,10 @@
                     </ul>
                 </div>
                 <div class="language-switcher" role="group" aria-label="Lingua" data-i18n-aria-label="ui.language">
-                    <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano"><span class="language-flag fi fi-it" aria-hidden="true"></span><span>IT</span></button>
-                    <button class="language-button" type="button" data-locale="en" aria-label="English" title="English"><span class="language-flag fi fi-gb" aria-hidden="true"></span><span>EN</span></button>
-                    <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français"><span class="language-flag fi fi-fr" aria-hidden="true"></span><span>FR</span></button>
-                    <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch"><span class="language-flag fi fi-de" aria-hidden="true"></span><span>DE</span></button>
+                    <button class="language-button" type="button" data-locale="it" aria-label="Italiano" title="Italiano">IT</button>
+                    <button class="language-button" type="button" data-locale="en" aria-label="English" title="English">EN</button>
+                    <button class="language-button" type="button" data-locale="fr" aria-label="Français" title="Français">FR</button>
+                    <button class="language-button" type="button" data-locale="de" aria-label="Deutsch" title="Deutsch">DE</button>
                 </div>
             </div>
         </nav>
@@ -1854,7 +1826,7 @@
                 <div class="map-section">
                     <h3 data-i18n="ui.map">Localizzazione</h3>
                     <div class="map-container">
-                        <iframe id="modalMap" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <a id="modalMapLink" href="" target="_blank" rel="noopener noreferrer">Google Maps</a>
                     </div>
                 </div>
 
@@ -2000,10 +1972,7 @@
                         </div>
                     </div>
 
-                    <div class="privacy-consent">
-                        <input type="checkbox" id="privacyAcknowledged" name="privacyAcknowledged" required>
-                        <span><label for="privacyAcknowledged" data-i18n="ui.readPrivacy">Dichiaro di aver letto l’</label><a href="privacy.html" target="_blank" rel="noopener" data-i18n="ui.privacy">informativa privacy</a>.</span>
-                    </div>
+                    <p class="privacy-helper"><a href="privacy.html" target="_blank" rel="noopener" data-i18n="ui.privacy">informativa privacy</a></p>
 
                     <button type="submit" class="btn-booking-submit">
                         <i class="fas fa-check"></i> <span data-i18n="ui.sendRequest">Invia richiesta</span>
@@ -2018,6 +1987,7 @@
         <div class="container">
             <p id="footerCopyright"></p>
             <a class="footer-privacy-link" href="privacy.html" data-i18n="ui.privacyFooter">Informativa privacy</a>
+            <a class="footer-privacy-link" href="legal.html" data-i18n="ui.legalNotice">Informazioni legali</a>
         </div>
     </footer>
 
@@ -2257,6 +2227,7 @@
                             <div class="property-location">
                                 <i class="fas fa-map-marker-alt"></i> ${prop.location}
                             </div>
+                            <p class="property-cin">${window.SaRuxiI18n.translate('ui.cin')}: ${prop.cin}</p>
                             <p class="property-desc">${prop.summary || prop.description}</p>
                             <div class="property-features">
                                 <div class="feature">
@@ -2366,14 +2337,10 @@
             });
             
             // Map
-            const mapIframe = document.getElementById('modalMap');
+            const mapLink = document.getElementById('modalMapLink');
             const coords = property.coordinates.split(',');
-            const mapParams = new URLSearchParams({
-                q: `${coords[0].trim()},${coords[1].trim()}`,
-                z: '15',
-                output: 'embed'
-            });
-            mapIframe.src = `https://www.google.com/maps?${mapParams.toString()}`;
+            const mapQuery = `${coords[0].trim()},${coords[1].trim()}`;
+            mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
             
             // Price
             document.getElementById('modalPrice').textContent = window.SaRuxiI18n.formatNumber(property.price);
@@ -2438,12 +2405,7 @@
             }
 
             if (liveBookingData.stale) {
-                const cachedAt = liveBookingData.updatedAt
-                    ? new Date(liveBookingData.updatedAt).toLocaleString('it-IT')
-                    : null;
-                status.textContent = cachedAt
-                    ? window.SaRuxiI18n.translate('ui.calendarUnavailable', { date: cachedAt })
-                    : window.SaRuxiI18n.translate('ui.calendarUnavailableNoCache');
+                status.textContent = window.SaRuxiI18n.translate('ui.calendarUnavailableNoCache');
                 return;
             }
 

@@ -3,8 +3,6 @@
     const client = window.supabase && config.url && config.publishableKey
         ? window.supabase.createClient(config.url, config.publishableKey)
         : null;
-    const cacheKey = 'ospitalita.booking-data.v1';
-
     window.loadSupabaseBookingData = async function () {
         if (!client) return { configured: false };
 
@@ -23,20 +21,9 @@
                 unavailable: unavailable.data,
                 updatedAt: new Date().toISOString()
             };
-            try {
-                localStorage.setItem(cacheKey, JSON.stringify(snapshot));
-            } catch (error) {
-                console.warn('Impossibile salvare la copia locale dei dati prenotazioni:', error);
-            }
             return { configured: true, stale: false, ...snapshot };
         } catch (error) {
             console.error('Lettura Supabase non riuscita:', error);
-            try {
-                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-                if (cached) return { configured: true, stale: true, ...cached, error };
-            } catch (cacheError) {
-                console.warn('Copia locale non disponibile:', cacheError);
-            }
             return { configured: true, stale: true, error };
         }
     };

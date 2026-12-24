@@ -45,7 +45,7 @@
                 emailjsPolicy: 'EmailJS privacy policy', emailjsDpa: 'data processing agreement', googlePolicy: 'Google privacy policy', supabasePolicy: 'privacy policy', supabaseDpa: 'data processing agreement'
             },
             content: {
-                pageTitle: 'Sa Ruxi Stay | Stays between town and sea',
+                pageTitle: 'GuttiHouse | Stays between town and sea',
                 header: { navigation: ['Home', 'Stays', 'Area', 'About', 'Contact'] },
                 hero: { title: 'Find your ideal stay', subtitle: 'Discover the landscapes, beaches and local life of southern Sardinia.', buttonText: 'Explore the stays' },
                 casesSection: { title: 'Stays', subtitle: 'Thoughtfully selected places for a comfortable Sardinian getaway.' },
@@ -101,7 +101,7 @@
                 }
             },
             privacy: {
-                title: 'Privacy notice', intro: 'This notice describes how Sa Ruxi Stay processes personal data under the EU General Data Protection Regulation (GDPR).',
+                title: 'Privacy notice', intro: 'This notice describes how GuttiHouse processes personal data under the EU General Data Protection Regulation (GDPR).',
                 controllerTitle: 'Data controller', controllerLead: 'The data controller is Gianluca Collu. For privacy requests, contact:', phone: 'call +39 339 882 5146',
                 dataTitle: 'Data and purposes', data1: 'When you send a stay request, the form processes your name, email, phone number, requested dates, number of guests, selected property and, if provided, your message. The phone number is required so we can contact you; the message is optional. Please do not include health or other sensitive information.',
                 data2: 'The data is used to reply to your request and check availability and rates, and, if requested, to take steps before entering into a contract. The legal basis is taking steps at your request before entering into a contract (GDPR Article 6(1)(b)). If a booking is confirmed, some data may be processed to meet legal obligations and establish or defend legal claims.',
@@ -139,7 +139,7 @@
                 or: 'ou', referenceLinks: 'En savoir plus :', emailjsPolicy: 'politique de confidentialité d’EmailJS', emailjsDpa: 'accord de traitement', googlePolicy: 'politique de confidentialité de Google', supabasePolicy: 'politique de confidentialité', supabaseDpa: 'accord de traitement'
             },
             content: {
-                pageTitle: 'Sa Ruxi Stay | Séjours entre ville et mer',
+                pageTitle: 'GuttiHouse | Séjours entre ville et mer',
                 header: { navigation: ['Accueil', 'Séjours', 'Région', 'À propos', 'Contact'] },
                 hero: { title: 'Trouvez le séjour qui vous ressemble', subtitle: 'Découvrez les paysages, les plages et la vie locale du sud de la Sardaigne.', buttonText: 'Découvrir les hébergements' },
                 casesSection: { title: 'Séjours', subtitle: 'Des lieux choisis avec soin pour profiter pleinement de la Sardaigne.' },
@@ -158,7 +158,7 @@
                 Cagliari: { badge: 'Vue mer', summary: 'Attique dans le quartier Fiera de Cagliari, avec terrasse privée vue mer. Le centre-ville et la plage du Poetto sont facilement accessibles.', description: 'Attique de 40 m² au cinquième étage d’un immeuble résidentiel dans le quartier Fiera de Cagliari. Il peut accueillir jusqu’à quatre personnes : une chambre lumineuse avec lit, bureau, télévision et armoire, ainsi qu’un séjour avec grandes baies vitrées vue mer, kitchenette et canapé-lit pour deux. Le logement comprend une salle de bains avec douche, une kitchenette, un lave-linge, le Wi-Fi, un espace de travail et une grande terrasse panoramique privée avec coin repas. L’ascenseur monte jusqu’au quatrième étage ; il faut ensuite emprunter un dernier escalier. L’arrivée se fait entre 14 h et 19 h avec une boîte à clés, et le départ avant 10 h.', location: 'Cagliari', region: 'Sud de la Sardaigne', locationInfo: 'L’attique se trouve dans le quartier résidentiel calme de la Fiera. Le parc des expositions est à environ 50 m, le stade à 1,2 km et le centre-ville à environ 2,3 km. La plage du Poetto est accessible avec les bus PF et PQ, qui s’arrêtent à proximité. Le supermarché CRAI est à environ 300 m et Conad City à 500 m ; d’autres petites épiceries, primeurs, traiteurs et boucheries se trouvent à proximité. La taxe de séjour municipale indiquée est de 1,50 € par personne et par nuit, payable à l’arrivée.', features: [['Terrasse privée', 'Vue mer et coin repas'], ['Cuisine', 'Kitchenette'], ['Wi-Fi', 'Disponible'], ['Parking', 'Gratuit sur place'], ['Espace de travail', 'Bureau dans la chambre'], ['Lave-linge', 'Disponible'], ['Télévision', 'Dans la chambre'], ['Arrivée autonome', 'Boîte à clés']] }
             },
             privacy: {
-                title: 'Notice de confidentialité', intro: 'Cette notice explique comment Sa Ruxi Stay traite les données personnelles conformément au règlement général sur la protection des données (RGPD).',
+                title: 'Notice de confidentialité', intro: 'Cette notice explique comment GuttiHouse traite les données personnelles conformément au règlement général sur la protection des données (RGPD).',
                 controllerTitle: 'Responsable du traitement', controllerLead: 'Le responsable du traitement est Gianluca Collu. Pour toute demande concernant vos données, contactez :', phone: 'appelez le +39 339 882 5146',
                 dataTitle: 'Données et finalités', data1: 'Lorsque vous envoyez une demande de séjour, le formulaire traite votre nom, votre adresse e-mail, votre numéro de téléphone, les dates souhaitées, le nombre de voyageurs, le logement choisi et, le cas échéant, votre message. Le téléphone est requis pour pouvoir vous recontacter ; le message est facultatif. Merci de ne pas inclure de données de santé ni d’autres informations sensibles.',
                 data2: 'Les données servent à répondre à votre demande, à vérifier les disponibilités et les tarifs et, si vous le souhaitez, à prendre les mesures nécessaires avant un éventuel contrat. La base juridique est la prise de mesures précontractuelles à votre demande (article 6, paragraphe 1, point b du RGPD). Si la réservation est confirmée, certaines données peuvent être traitées pour respecter des obligations légales ou défendre des droits.',
@@ -195,7 +195,7 @@
                 or: 'oder', referenceLinks: 'Weitere Informationen:', emailjsPolicy: 'Datenschutzerklärung von EmailJS', emailjsDpa: 'Auftragsverarbeitungsvertrag', googlePolicy: 'Datenschutzerklärung von Google', supabasePolicy: 'Datenschutzerklärung', supabaseDpa: 'Auftragsverarbeitungsvertrag'
             },
             content: {
-                pageTitle: 'Sa Ruxi Stay | Aufenthalt zwischen Stadt und Meer',
+                pageTitle: 'GuttiHouse | Aufenthalt zwischen Stadt und Meer',
                 header: { navigation: ['Startseite', 'Unterkünfte', 'Region', 'Über mich', 'Kontakt'] },
                 hero: { title: 'Finde deinen passenden Aufenthalt', subtitle: 'Entdecke die Landschaften, Strände und das lokale Leben im Süden Sardiniens.', buttonText: 'Unterkünfte ansehen' },
                 casesSection: { title: 'Unterkünfte', subtitle: 'Sorgfältig ausgewählte Orte für eine entspannte Zeit auf Sardinien.' },
@@ -214,7 +214,7 @@
                 Cagliari: { badge: 'Meerblick', summary: 'Penthouse im Fiera-Viertel von Cagliari mit privater Terrasse und Meerblick. Stadtzentrum und Poetto-Strand sind gut erreichbar.', description: '40 m² großes Penthouse im fünften Stock eines Wohnhauses im Fiera-Viertel von Cagliari. Es bietet Platz für bis zu vier Personen: ein helles Schlafzimmer mit Bett, Schreibtisch, Fernseher und Kleiderschrank sowie ein Wohnzimmer mit großen Fenstern und Meerblick, Küchenzeile und Schlafsofa für zwei Personen. Zur Ausstattung gehören ein Bad mit Dusche, Küchenzeile, Waschmaschine, WLAN, Arbeitsplatz und eine große private Panoramaterrasse mit Essbereich. Der Aufzug fährt bis zum vierten Stock; zum Penthouse führt eine letzte Treppe. Der Check-in ist zwischen 14 und 19 Uhr mit Schlüsselsafe möglich, der Check-out bis 10 Uhr.', location: 'Cagliari', region: 'Südsardinien', locationInfo: 'Das Penthouse liegt im ruhigen Wohnviertel Fiera. Das Messegelände ist etwa 50 m, das Stadion 1,2 km und das Stadtzentrum rund 2,3 km entfernt. Der Poetto-Strand ist mit den Buslinien PF und PQ erreichbar, die in der Nähe halten. CRAI liegt etwa 300 m und Conad City 500 m entfernt; weitere kleine Lebensmittelgeschäfte, Gemüseläden, Feinkostläden und Metzgereien befinden sich in der Umgebung. Die angegebene kommunale Kurtaxe beträgt 1,50 € pro Person und Nacht und ist beim Check-in zu zahlen.', features: [['Private Terrasse', 'Meerblick und Essbereich'], ['Küche', 'Küchenzeile'], ['WLAN', 'Vorhanden'], ['Parkplatz', 'Kostenlos vor Ort'], ['Arbeitsplatz', 'Schreibtisch im Schlafzimmer'], ['Waschmaschine', 'Vorhanden'], ['Fernseher', 'Im Schlafzimmer'], ['Self-Check-in', 'Schlüsselsafe']] }
             },
             privacy: {
-                title: 'Datenschutzhinweise', intro: 'Diese Hinweise erläutern, wie Sa Ruxi Stay personenbezogene Daten gemäß der Datenschutz-Grundverordnung (DSGVO) verarbeitet.',
+                title: 'Datenschutzhinweise', intro: 'Diese Hinweise erläutern, wie GuttiHouse personenbezogene Daten gemäß der Datenschutz-Grundverordnung (DSGVO) verarbeitet.',
                 controllerTitle: 'Verantwortlicher', controllerLead: 'Verantwortlicher für die Datenverarbeitung ist Gianluca Collu. Bei Fragen zum Datenschutz erreichst du ihn unter:', phone: 'telefonisch unter +39 339 882 5146',
                 dataTitle: 'Daten und Zwecke', data1: 'Wenn du eine Aufenthaltsanfrage sendest, verarbeitet das Formular deinen Namen, deine E-Mail-Adresse, Telefonnummer, gewünschten Reisedaten, Gästezahl, die ausgewählte Unterkunft und gegebenenfalls deine Nachricht. Die Telefonnummer ist erforderlich, damit wir dich kontaktieren können; die Nachricht ist freiwillig. Bitte gib keine Gesundheitsdaten oder andere sensible Informationen an.',
                 data2: 'Die Daten werden verwendet, um auf deine Anfrage zu antworten, Verfügbarkeit und Preise zu prüfen und auf Wunsch erforderliche Schritte vor einem möglichen Vertrag vorzunehmen. Rechtsgrundlage sind vorvertragliche Maßnahmen auf deine Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO). Bei bestätigter Buchung können einige Daten zur Erfüllung gesetzlicher Pflichten sowie zur Geltendmachung oder Verteidigung von Rechtsansprüchen verarbeitet werden.',
