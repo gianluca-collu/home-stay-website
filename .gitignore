@@ -18,6 +18,9 @@ secrets/
 Thumbs.db
 Desktop.ini
 
+# Foto originali ad alta risoluzione: il sito usa solo le versioni generate in web/
+site/fotos/*/pubblicate/
+
 # Generated dependencies and build output
 node_modules/
 dist/
