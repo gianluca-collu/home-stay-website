@@ -14,6 +14,7 @@ Uso:  python tools/build-gallery.py
 """
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -50,12 +51,15 @@ def collect_photos(source):
 
 
 def render(source, target, max_side, quality):
-    if target.exists() and target.stat().st_mtime >= source.stat().st_mtime:
+    # La data della copia è allineata a quella dell'originale: se cambia, si rigenera
+    if target.exists() and target.stat().st_mtime_ns == source.stat().st_mtime_ns:
         return
     with Image.open(source) as image:
         image = ImageOps.exif_transpose(image).convert("RGB")
         image.thumbnail((max_side, max_side), Image.LANCZOS)
         image.save(target, "JPEG", quality=quality, optimize=True, progressive=True)
+    stat = source.stat()
+    os.utime(target, ns=(stat.st_atime_ns, stat.st_mtime_ns))
 
 
 def build_property(folder):
