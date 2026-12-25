@@ -2270,7 +2270,11 @@
             const lastSlash = imageSrc.lastIndexOf('/');
             const directory = imageSrc.slice(0, lastSlash);
             if (directory.startsWith('fotos/') && /\.jpe?g$/i.test(imageSrc)) {
-                return `${directory}/thumbnails/${imageSrc.slice(lastSlash + 1)}`;
+                const fileName = imageSrc.slice(lastSlash + 1);
+                if (directory.endsWith('/gallery')) {
+                    return `${directory.slice(0, -'/gallery'.length)}/thumbnails/${fileName}`;
+                }
+                return `${directory}/thumbnails/${fileName}`;
             }
             return imageSrc;
         }
@@ -2278,7 +2282,7 @@
         function getGalleryDisplaySource(imageSrc) {
             const lastSlash = imageSrc.lastIndexOf('/');
             const directory = imageSrc.slice(0, lastSlash);
-            if (directory.startsWith('fotos/') && /\.jpe?g$/i.test(imageSrc)) {
+            if (directory.startsWith('fotos/') && /\.jpe?g$/i.test(imageSrc) && !directory.endsWith('/gallery')) {
                 return `${directory}/gallery/${imageSrc.slice(lastSlash + 1)}`;
             }
             return imageSrc;
