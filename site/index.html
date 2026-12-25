@@ -2266,25 +2266,24 @@
         }
 
         // Funzione per renderizzare le proprietà
+        // Le foto generate da tools/build-gallery.py esistono in più misure sotto web/
+        function getImageVariant(imageSrc, variant) {
+            return imageSrc.replace('/web/gallery/', `/web/${variant}/`);
+        }
+
         function getThumbnailSource(imageSrc) {
-            const lastSlash = imageSrc.lastIndexOf('/');
-            const directory = imageSrc.slice(0, lastSlash);
-            if (directory.startsWith('fotos/') && /\.jpe?g$/i.test(imageSrc)) {
-                const fileName = imageSrc.slice(lastSlash + 1);
-                if (directory.endsWith('/gallery')) {
-                    return `${directory.slice(0, -'/gallery'.length)}/thumbnails/${fileName}`;
-                }
-                return `${directory}/thumbnails/${fileName}`;
-            }
-            return imageSrc;
+            return getImageVariant(imageSrc, 'thumbnails');
+        }
+
+        function getStripSource(imageSrc) {
+            return getImageVariant(imageSrc, 'strip');
         }
 
         function getGalleryDisplaySource(imageSrc) {
-            const lastSlash = imageSrc.lastIndexOf('/');
-            const directory = imageSrc.slice(0, lastSlash);
-            if (directory.startsWith('fotos/') && /\.jpe?g$/i.test(imageSrc) && !directory.endsWith('/gallery')) {
-                return `${directory}/gallery/${imageSrc.slice(lastSlash + 1)}`;
-            }
+            return getImageVariant(imageSrc, 'medium');
+        }
+
+        function getFullscreenSource(imageSrc) {
             return imageSrc;
         }
 
@@ -2396,7 +2395,7 @@
             currentGalleryImages.forEach((img, index) => {
                 const thumb = document.createElement('div');
                 thumb.className = `gallery-thumb ${index === 0 ? 'active' : ''}`;
-                thumb.innerHTML = `<img src="${getThumbnailSource(img)}" alt="${window.GuttiHouseI18n.translate('ui.photoNumber', { number: index + 1 })}" loading="lazy" decoding="async">`;
+                thumb.innerHTML = `<img src="${getStripSource(img)}" alt="${window.GuttiHouseI18n.translate('ui.photoNumber', { number: index + 1 })}" loading="lazy" decoding="async">`;
                 thumb.onclick = () => changeImage(img, index);
                 thumbsContainer.appendChild(thumb);
             });
@@ -2615,8 +2614,9 @@
             currentGalleryIndex = (index + currentGalleryImages.length) % currentGalleryImages.length;
             const image = document.getElementById('lightboxImage');
             const imageSrc = currentGalleryImages[currentGalleryIndex];
-            const previewSrc = getThumbnailSource(imageSrc);
-            const displaySrc = getGalleryDisplaySource(imageSrc);
+            const previewSrc = getGalleryDisplaySource(imageSrc);
+            // Su schermi piccoli la versione media basta, si risparmiano dati
+            const displaySrc = window.innerWidth > 900 ? getFullscreenSource(imageSrc) : previewSrc;
             const loadId = ++lightboxImageLoadId;
             image.src = previewSrc;
             image.alt = `${document.getElementById('modalTitle').textContent} - ${window.GuttiHouseI18n.translate('ui.photoNumber', { number: currentGalleryIndex + 1 })}`;

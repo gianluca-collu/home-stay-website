@@ -5,8 +5,8 @@ Struttura attesa per ogni alloggio:
     site/fotos/<alloggio>/pubblicate/<NN nome gruppo>/<NN>.jpg
 
 L'ordine in galleria è: cartelle in ordine alfabetico/numerico, poi file in
-ordine numerico. Per ogni foto vengono create la versione grande
-(web/gallery) e la miniatura (web/thumbnails) e viene aggiornata la lista
+ordine numerico. Per ogni foto vengono create le versioni ridimensionate in
+web/ (strip, thumbnails, medium, gallery) e viene aggiornata la lista
 "gallery" (e la foto di copertina "image") in site/data/properties.json.
 Gli alloggi senza cartella "pubblicate" non vengono toccati.
 
@@ -26,7 +26,10 @@ PROPERTIES = SITE / "data" / "properties.json"
 SOURCE_DIR = "pubblicate"
 OUTPUT_DIR = "web"
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
-SIZES = {"gallery": (1600, 82), "thumbnails": (720, 82)}
+# cartella -> (lato lungo in px, qualità JPEG)
+# strip: miniature della galleria, medium: foto principale, thumbnails: card,
+# gallery: schermo intero su desktop
+SIZES = {"strip": (320, 78), "thumbnails": (720, 80), "medium": (1000, 80), "gallery": (1600, 82)}
 
 
 def natural_key(text):
