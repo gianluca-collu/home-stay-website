@@ -46,7 +46,7 @@
             content: {
                 pageTitle: 'GuttiHouse | Stays between town and sea',
                 header: { navigation: ['Home', 'Stays', 'Area', 'About', 'Contact'] },
-                hero: { title: 'Find your ideal stay', subtitle: 'Exclusive homes surrounded by the beauty of nature, with sea views.', buttonText: 'Explore the stays' },
+                hero: { title: 'GuttiHouse: your ideal stay in Sardinia', subtitle: 'Exclusive holiday homes in Villasimius and Cagliari, surrounded by nature, with sea views.', buttonText: 'Explore the stays' },
                 casesSection: { title: 'Stays', subtitle: 'Carefully selected to offer the utmost comfort and elegance.' },
                 territory: {
                     title: 'Southern Sardinia, between Cagliari and Villasimius',
@@ -141,7 +141,7 @@
             content: {
                 pageTitle: 'GuttiHouse | Séjours entre ville et mer',
                 header: { navigation: ['Accueil', 'Séjours', 'Région', 'À propos', 'Contact'] },
-                hero: { title: 'Trouvez le séjour qui vous ressemble',                 subtitle: 'Des maisons d’exception au cœur de la beauté de la nature, avec vue sur la mer.', buttonText: 'Découvrir les hébergements' },
+                hero: { title: 'GuttiHouse : votre séjour idéal en Sardaigne',                 subtitle: 'Maisons de vacances d’exception à Villasimius et Cagliari, au cœur de la nature, avec vue sur la mer.', buttonText: 'Découvrir les hébergements' },
                                 casesSection: { title: 'Séjours', subtitle: 'Sélectionnés avec soin pour offrir un maximum de confort et d’élégance.' },
                 territory: {
                     title: 'Le sud de la Sardaigne, entre Cagliari et Villasimius', description: '', mainTitle: 'Des couchers de soleil inoubliables sur la mer', mainDescription: 'La mer de Villasimius et du sud de la Sardaigne sert de fil conducteur : tous les hébergements profitent d’une vue magnifique sur la mer. Outre les superbes plages de Villasimius, vous pouvez découvrir Cagliari et son histoire archéologique et culturelle ancienne, faire une excursion culturelle, savourer un dîner traditionnel dans un agriturismo ou terminer la journée par une promenade au coucher du soleil.',
@@ -198,7 +198,7 @@
             content: {
                 pageTitle: 'GuttiHouse | Aufenthalt zwischen Stadt und Meer',
                 header: { navigation: ['Startseite', 'Unterkünfte', 'Region', 'Über mich', 'Kontakt'] },
-                hero: { title: 'Finde deinen passenden Aufenthalt',                 subtitle: 'Exklusive Häuser inmitten der Schönheit der Natur, mit Meerblick.', buttonText: 'Unterkünfte ansehen' },
+                hero: { title: 'GuttiHouse: dein idealer Aufenthalt auf Sardinien',                 subtitle: 'Exklusive Ferienhäuser in Villasimius und Cagliari, inmitten der Natur, mit Meerblick.', buttonText: 'Unterkünfte ansehen' },
                                 casesSection: { title: 'Unterkünfte', subtitle: 'Sorgfältig ausgewählt für höchsten Komfort und Eleganz.' },
                 territory: {
                     title: 'Südsardinien, zwischen Cagliari und Villasimius', description: '', mainTitle: 'Unvergessliche Sonnenuntergänge am Meer', mainDescription: 'Das Meer von Villasimius und Südsardinien ist der rote Faden: Alle Unterkünfte bieten einen wunderbaren Blick aufs Meer. Neben den herrlichen Stränden von Villasimius kannst du Cagliari mit seiner alten archäologischen und kulturellen Geschichte entdecken, einen Kulturausflug machen, ein typisches Abendessen in einem Agriturismo genießen oder den Tag mit einem Spaziergang bei Sonnenuntergang ausklingen lassen.',
