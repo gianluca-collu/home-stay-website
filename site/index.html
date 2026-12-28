@@ -2520,32 +2520,47 @@
             return end;
         }
 
-        // Scans the booking window for the first available night and the cheapest available night price
+        // Scans the booking window for the first bookable period (free for at least the minimum stay)
+        // and the cheapest night inside the bookable periods
         function getUpcomingAvailability(property) {
             const pricedNights = Array.isArray(liveBookingData?.dailyPrices)
                 ? new Map(liveBookingData.dailyPrices
                     .filter(item => item.property_id === property.id)
                     .map(item => [item.night_date, item.nightly_price]))
                 : null;
+            const minimumStay = property.minimumStay || 3;
             const day = new Date();
             day.setHours(0, 0, 0, 0);
             const windowEnd = getBookingWindowEnd();
             let firstAvailable = null;
             let minPrice = null;
+            let freeRun = [];
 
-            while (day <= windowEnd) {
+            const closeRun = () => {
+                if (freeRun.length >= minimumStay) {
+                    if (!firstAvailable) firstAvailable = freeRun[0].date;
+                    freeRun.forEach(night => {
+                        if (night.price != null && (minPrice === null || night.price < minPrice)) minPrice = night.price;
+                    });
+                }
+                freeRun = [];
+            };
+
+            while (day < windowEnd) {
                 const dateString = formatLocalDate(day);
                 const isAvailable = liveBookingData?.configured
                     ? isDateAvailableFromSupabase(dateString, property.id)
                     : isDateInAvailablePeriods(day, property.availablePeriods);
 
                 if (isAvailable) {
-                    if (!firstAvailable) firstAvailable = new Date(day);
                     const price = pricedNights ? pricedNights.get(dateString) : getPriceForDate(property.id, dateString);
-                    if (price != null && (minPrice === null || price < minPrice)) minPrice = price;
+                    freeRun.push({ date: new Date(day), price });
+                } else {
+                    closeRun();
                 }
                 day.setDate(day.getDate() + 1);
             }
+            closeRun();
 
             return { firstAvailable, minPrice };
         }
