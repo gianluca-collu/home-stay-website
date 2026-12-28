@@ -1978,7 +1978,7 @@
             <!-- Pricing & CTA -->
             <div class="modal-pricing">
                 <div class="price-info">
-                    <h4 data-i18n="ui.pricePerNight">Prezzo per notte</h4>
+                    <h4 data-i18n="ui.pricePerNightFrom">Prezzo per notte, da</h4>
                     <div class="price-amount">€<span id="modalPrice">0</span></div>
                 </div>
                 <button class="btn-booking" data-i18n="ui.bookNow" onclick="bookingAction()">Invia richiesta</button>
@@ -2153,12 +2153,16 @@
             if (liveBookingData?.properties) {
                 localizedProperties = localizedProperties.map(property => {
                     const bookingProperty = liveBookingData.properties.find(item => item.id === property.id);
-                    return bookingProperty ? {
+                    if (!bookingProperty) return property;
+                    const liveProperty = {
                         ...property,
                         price: bookingProperty.base_nightly_price,
                         minimumStay: bookingProperty.minimum_stay,
                         maximumStay: bookingProperty.maximum_stay
-                    } : property;
+                    };
+                    // Cards show the cheapest bookable night, not the base price
+                    const upcoming = getUpcomingAvailability(liveProperty);
+                    return { ...liveProperty, price: upcoming.minPrice ?? liveProperty.price };
                 });
             }
             return localizedProperties;
@@ -2355,7 +2359,7 @@
                                     <div class="feature-value">${window.GuttiHouseI18n.translate(prop.bathrooms === 1 ? 'ui.cardBathroom' : 'ui.cardBathrooms', { count: prop.bathrooms })}</div>
                                 </div>
                             </div>
-                            <div class="property-price">${window.GuttiHouseI18n.formatNumber(prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.GuttiHouseI18n.translate('ui.nightUnit')}</span></div>
+                            <div class="property-price"><span style="font-size: 0.6em; font-weight: 400;">${window.GuttiHouseI18n.translate('ui.priceFrom')} </span>${window.GuttiHouseI18n.formatNumber(prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.GuttiHouseI18n.translate('ui.nightUnit')}</span></div>
                             <button class="btn btn-view" onclick="openModalWithoutPropagation(event, '${prop.id}')">${window.GuttiHouseI18n.translate('ui.details')}</button>
                         </div>
                     </div>
