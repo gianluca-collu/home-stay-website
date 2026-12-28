@@ -2454,15 +2454,17 @@
             const mapQuery = `${coords[0].trim()},${coords[1].trim()}`;
             mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
             
-            // Price
-            document.getElementById('modalPrice').textContent = window.GuttiHouseI18n.formatNumber(property.price);
+            // Price: the cheapest upcoming available night, calendar opens on the first available month
+            const upcoming = getUpcomingAvailability(property);
+            document.getElementById('modalPrice').textContent = window.GuttiHouseI18n.formatNumber(upcoming.minPrice ?? property.price);
             
             // Minimum Stay
             document.getElementById('minimumStayInfo').textContent = `${property.minimumStay || 3} ${window.GuttiHouseI18n.translate('ui.nights')}`;
             
             // Calendar
             currentPropertyCalendar = property;
-            currentCalendarMonth = new Date();
+            const calendarStart = upcoming.firstAvailable || new Date();
+            currentCalendarMonth = new Date(calendarStart.getFullYear(), calendarStart.getMonth(), 1);
             updateCalendarDataStatus();
             renderCalendar();
             
@@ -2507,6 +2509,45 @@
                 dateString < period.end_date
             );
             return !isUnavailable;
+        }
+
+        const BOOKING_WINDOW_MONTHS = 12;
+
+        function getBookingWindowEnd() {
+            const end = new Date();
+            end.setHours(0, 0, 0, 0);
+            end.setMonth(end.getMonth() + BOOKING_WINDOW_MONTHS);
+            return end;
+        }
+
+        // Scans the booking window for the first available night and the cheapest available night price
+        function getUpcomingAvailability(property) {
+            const pricedNights = Array.isArray(liveBookingData?.dailyPrices)
+                ? new Map(liveBookingData.dailyPrices
+                    .filter(item => item.property_id === property.id)
+                    .map(item => [item.night_date, item.nightly_price]))
+                : null;
+            const day = new Date();
+            day.setHours(0, 0, 0, 0);
+            const windowEnd = getBookingWindowEnd();
+            let firstAvailable = null;
+            let minPrice = null;
+
+            while (day <= windowEnd) {
+                const dateString = formatLocalDate(day);
+                const isAvailable = liveBookingData?.configured
+                    ? isDateAvailableFromSupabase(dateString, property.id)
+                    : isDateInAvailablePeriods(day, property.availablePeriods);
+
+                if (isAvailable) {
+                    if (!firstAvailable) firstAvailable = new Date(day);
+                    const price = pricedNights ? pricedNights.get(dateString) : getPriceForDate(property.id, dateString);
+                    if (price != null && (minPrice === null || price < minPrice)) minPrice = price;
+                }
+                day.setDate(day.getDate() + 1);
+            }
+
+            return { firstAvailable, minPrice };
         }
 
         function updateCalendarDataStatus() {
@@ -2568,6 +2609,7 @@
             // Days of month
             const availablePeriods = currentPropertyCalendar.availablePeriods || [];
             const todayString = formatLocalDate(new Date());
+            const windowEndString = formatLocalDate(getBookingWindowEnd());
             for (let day = 1; day <= daysInMonth; day++) {
                 const dayCell = document.createElement('div');
                 dayCell.className = 'calendar-day';
@@ -2592,7 +2634,7 @@
                     ? isDateAvailableFromSupabase(dateString, currentPropertyCalendar.id)
                     : isDateInAvailablePeriods(currentDate, availablePeriods);
 
-                if (dateString < todayString) {
+                if (dateString < todayString || dateString > windowEndString) {
                     dayCell.classList.add('past');
                     dayPrice.remove();
                 } else if (isAvailable) {
@@ -2611,7 +2653,11 @@
         }
 
         function nextMonth() {
-            currentCalendarMonth.setMonth(currentCalendarMonth.getMonth() + 1);
+            const windowEnd = getBookingWindowEnd();
+            const lastMonth = new Date(windowEnd.getFullYear(), windowEnd.getMonth(), 1);
+            const target = new Date(currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() + 1, 1);
+            if (target > lastMonth) return;
+            currentCalendarMonth = target;
             renderCalendar();
         }
 
@@ -2739,8 +2785,11 @@
             
             // Imposta il minimo di date (oggi)
             const today = formatLocalDate(new Date());
+            const windowEnd = formatLocalDate(getBookingWindowEnd());
             document.getElementById('checkInDate').min = today;
             document.getElementById('checkOutDate').min = today;
+            document.getElementById('checkInDate').max = windowEnd;
+            document.getElementById('checkOutDate').max = windowEnd;
             
             // Reset form
             document.getElementById('bookingForm').reset();
@@ -2851,6 +2900,10 @@
                 return;
             }
             const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+            if (checkInDate > formatLocalDate(getBookingWindowEnd()) || checkOutDate > formatLocalDate(getBookingWindowEnd())) {
+                alert(window.GuttiHouseI18n.translate('ui.bookingWindowError', { months: BOOKING_WINDOW_MONTHS }));
+                return;
+            }
             const minimumStay = currentBookingProperty.minimumStay || 3;
             const maximumStay = currentBookingProperty.maximumStay || null;
             if (nights < minimumStay) {
