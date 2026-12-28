@@ -1258,6 +1258,74 @@
             cursor: pointer;
         }
         
+        .reviews-summary {
+            font-size: 1.2rem;
+            color: #1a1a1a !important;
+            margin-bottom: 0.25rem !important;
+        }
+
+        .reviews-summary i {
+            color: #c9a961;
+        }
+
+        .reviews-note {
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem !important;
+        }
+
+        .reviews-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            background: white;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .reviews-airbnb-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #c9a961;
+            color: #806735;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .reviews-airbnb-link[hidden] {
+            display: none;
+        }
+
+        .reviews-airbnb-link:hover {
+            background: #c9a961;
+            color: white;
+        }
+        
         /* Full Features */
         .features-grid {
             display: grid;
@@ -1925,6 +1993,16 @@
                     <!-- Features inserted here by JS -->
                 </div>
                 
+                <!-- Reviews (data/reviews.json, hidden when a property has none) -->
+                <div class="description-section reviews-section" id="modalReviews" hidden>
+                    <h3 data-i18n="ui.reviews">Recensioni</h3>
+                    <p class="reviews-summary" id="reviewsSummary"></p>
+                    <p class="reviews-note" data-i18n="ui.reviewsFromAirbnb">Recensioni di ospiti reali, pubblicate su Airbnb</p>
+                    <div class="reviews-list" id="reviewsList"></div>
+                    <button id="reviewsToggle" class="description-toggle" type="button" hidden onclick="toggleReviews()"></button>
+                    <a id="reviewsAirbnbLink" class="reviews-airbnb-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="ui.reviewsOnAirbnb">Vedi tutte le recensioni su Airbnb</a>
+                </div>
+
                 <!-- Location Info -->
                 <div class="description-section">
                     <h3 data-i18n="ui.locationInfo">Informazioni sulla posizione</h3>
@@ -2467,6 +2545,8 @@
             
             // Calendar
             currentPropertyCalendar = property;
+            reviewsExpanded = false;
+            renderReviews(property);
             const calendarStart = upcoming.firstAvailable || new Date();
             currentCalendarMonth = new Date(calendarStart.getFullYear(), calendarStart.getMonth(), 1);
             updateCalendarDataStatus();
@@ -2485,6 +2565,85 @@
             modalDescription.classList.toggle('modal-description-collapsed', isExpanded);
             descriptionToggle.setAttribute('aria-expanded', String(!isExpanded));
             descriptionToggle.textContent = window.GuttiHouseI18n.translate(isExpanded ? 'ui.readMore' : 'ui.showLess');
+        }
+
+        // REVIEWS (copied by hand from Airbnb into data/reviews.json)
+        let reviewsData = {};
+        let reviewsExpanded = false;
+        const REVIEWS_COLLAPSED_COUNT = 4;
+
+        fetch('data/reviews.json')
+            .then(response => response.json())
+            .then(data => {
+                reviewsData = data.properties || {};
+                if (currentPropertyCalendar) renderReviews(currentPropertyCalendar);
+            })
+            .catch(error => console.error('Errore nel caricamento delle recensioni:', error));
+
+        function formatReviewDate(value) {
+            if (!value) return '';
+            const date = new Date(value.length === 7 ? `${value}-01` : value);
+            if (Number.isNaN(date.getTime())) return '';
+            return new Intl.DateTimeFormat(window.GuttiHouseI18n.locale, { month: 'long', year: 'numeric' }).format(date);
+        }
+
+        function renderReviews(property) {
+            const section = document.getElementById('modalReviews');
+            const data = reviewsData[property.id];
+            const reviews = data?.reviews || [];
+            if (!reviews.length) {
+                section.hidden = true;
+                return;
+            }
+
+            const count = data.count ?? reviews.length;
+            const summary = document.getElementById('reviewsSummary');
+            summary.textContent = '';
+            if (data.rating != null) {
+                const star = document.createElement('i');
+                star.className = 'fas fa-star';
+                const rating = document.createElement('strong');
+                rating.textContent = ` ${window.GuttiHouseI18n.formatNumber(data.rating, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}`;
+                summary.append(star, rating, ' · ');
+            }
+            summary.append(window.GuttiHouseI18n.translate(count === 1 ? 'ui.reviewOne' : 'ui.reviewsCount', { count }));
+
+            const list = document.getElementById('reviewsList');
+            list.textContent = '';
+            reviews.forEach((review, index) => {
+                const card = document.createElement('article');
+                card.className = 'review-card';
+                if (!reviewsExpanded && index >= REVIEWS_COLLAPSED_COUNT) card.hidden = true;
+
+                const author = document.createElement('div');
+                author.className = 'review-author';
+                author.textContent = review.name || '';
+                const date = document.createElement('div');
+                date.className = 'review-date';
+                date.textContent = formatReviewDate(review.date);
+                const text = document.createElement('p');
+                text.className = 'review-text';
+                text.textContent = review.text || '';
+
+                card.append(author, date, text);
+                list.appendChild(card);
+            });
+
+            const toggle = document.getElementById('reviewsToggle');
+            toggle.hidden = reviews.length <= REVIEWS_COLLAPSED_COUNT;
+            toggle.textContent = window.GuttiHouseI18n.translate(reviewsExpanded ? 'ui.fewerReviews' : 'ui.moreReviews');
+            toggle.setAttribute('aria-expanded', String(reviewsExpanded));
+
+            const link = document.getElementById('reviewsAirbnbLink');
+            link.hidden = !data.airbnbUrl;
+            if (data.airbnbUrl) link.href = data.airbnbUrl;
+
+            section.hidden = false;
+        }
+
+        function toggleReviews() {
+            reviewsExpanded = !reviewsExpanded;
+            if (currentPropertyCalendar) renderReviews(currentPropertyCalendar);
         }
 
         // CALENDAR VARIABLES & FUNCTIONS

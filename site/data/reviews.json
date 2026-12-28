@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "Villa Karla": {
+      "airbnbUrl": "https://www.airbnb.it/rooms/28658777",
+      "rating": null,
+      "count": null,
+      "reviews": []
+    },
+    "casa_amalfitana": {
+      "airbnbUrl": "https://www.airbnb.it/rooms/1398704918919973710",
+      "rating": null,
+      "count": null,
+      "reviews": []
+    }
+  }
+}
