@@ -2,15 +2,305 @@
   "properties": {
     "Villa Karla": {
       "airbnbUrl": "https://www.airbnb.it/rooms/28658777",
-      "rating": null,
-      "count": null,
-      "reviews": []
+      "rating": 4.91,
+      "count": 34,
+      "reviews": [
+        {
+          "name": "Tatyana",
+          "date": "2026-10",
+          "translated": true,
+          "text": "Una vacanza da sogno assoluta! Ci siamo divertiti molto in una bellissima casa arredata con amore, con una vista mozzafiato sul mare. La spiaggia era raggiungibile in pochi minuti a piedi tramite una scala; per noi, una delle spiagge più belle della zona. La casa è fornita di tutto il necessario per rendere la vacanza piacevole. Abbiamo soggiornato con i nostri 3 figli ancora piccoli, per loro c'erano anche possibilità di giocare in giardino con amaca, pouf e un'area sicura. Il contatto con Gianluca e Valentina è stato sempre cordiale e rispettoso e si sono presi cura di noi e ci hanno chiesto come stavamo. Ho sempre avuto la sensazione che potessimo metterci in contatto con loro se avessimo avuto bisogno di qualcosa. Hanno risposto alle nostre domande molto rapidamente e si sono sinceramente impegnati per far sì che ci trovassimo bene. Grazie di cuore per averci permesso di trascorrere un soggiorno così piacevole nella vostra casa!"
+        },
+        {
+          "name": "Yvonne",
+          "date": "2026-08",
+          "translated": true,
+          "text": "Che posizione fantastica!! La villa è circondata da un bel giardino intorno alla casa. Tutto era in fiore e così bello! La casa è molto ordinata, pulita e completa, e abbiamo potuto usare teli mare e ombrelloni. La spiaggia dista solo 5 minuti a piedi. Ci siamo sentiti completamente a casa nella villa e la comunicazione con Gianluca è stata ottima. È un host molto cordiale ed è stato sempre disponibile. Villasimius è a soli 10 minuti di auto per fare la spesa, trovare ristoranti e il mercato serale. Ci è piaciuto soprattutto lo spazio in sé e il fatto che la spiaggia fosse così vicina. La casa è molto più bella che in foto, davvero ben tenuta. Anche le nostre due figlie, di 16 e 19 anni, si sono trovate bene lì. Grazie, Gianluca! Ed è stato davvero bello poter fare il check-out più tardi! Cordiali saluti da tutti e 4!!"
+        },
+        {
+          "name": "Aleksandra",
+          "date": "2026-07",
+          "translated": true,
+          "text": "La casa si trova in una posizione perfetta. Ci sono stati momenti in cui il giardino era così bello che quasi non volevamo andarcene. È immersa nella natura, con il suo ritmo tranquillo in cui si entra rapidamente. Ogni stanza sembra progettata con cura per far risaltare il meglio della posizione e dei panorami. La spiaggia vicina è un vero gioiello, molto vicina alla casa, e poiché solo un numero limitato di persone può accedervi, non sembra mai sovraffollata. Siamo partiti sentendoci riposati e grati, e ci torneremmo volentieri."
+        },
+        {
+          "name": "Mark",
+          "date": "2026-06",
+          "translated": true,
+          "text": "Assolutamente fantastico. Gianluca è un host eccellente. È stato molto gentile e si è sempre preoccupato del nostro benessere. Era sempre super raggiungibile, anche quando il suo vicino ha avuto una rottura di un tubo dell'acqua, che abbiamo scoperto per caso. 😉 Anche il consiglio sul ristorante è stato meraviglioso. La VILLA CARLA è una casa bellissima e si trova in una strada tranquilla e sicura con accesso limitato. Tutte le stanze erano arredate con amore e super pulite. Nelle immediate vicinanze si trova probabilmente la più bella baia del sud del paese. L'attrezzatura della cucina era fantastica e tutto il necessario era incluso. C'era anche una macchina per caffè a capsule Lavazza. Inoltre, una fantastica griglia all'aperto, sedie a sdraio e diversi ombrelloni per la spiaggia, che abbiamo utilizzato volentieri. Per l'ambiente secco, hanno un giardino davvero bello di cui ci siamo presi cura molto volentieri. Per tutti noi la migliore esperienza in una casa vacanze che abbiamo mai avuto. I saluti sono stati inviati. ✌🏻😘 THX"
+        },
+        {
+          "name": "Carlo",
+          "date": "2025-09",
+          "translated": false,
+          "text": "Abbiamo trascorso due settimane splendide in questa casa a Porto Sa Ruxi, ideale per una famiglia di quattro persone. La posizione è ottima, a pochi minuti dal mare e con una vista panoramica. La casa, su tre piani, è pulita, funzionale e curata, con aria condizionata, zanzariere e letti comodi. All’arrivo abbiamo trovato generi alimentari di benvenuto. Il giardino privato è rilassante, con doccia esterna e molta privacy; la natura circostante, con tortore e gechi, ha reso il soggiorno speciale. L’auto si può lasciare in strada o, se piccola, nel giardino. Nel residence ci sono un campo sportivo polivalente e una piscina in ristrutturazione. Supermercati e Villasimius sono raggiungibili in auto in dieci minuti. In sintesi, una vacanza piacevole, in una casa confortevole e accogliente dove torneremmo con piacere."
+        },
+        {
+          "name": "Thomas",
+          "date": "2025-09",
+          "translated": true,
+          "text": "Abbiamo trascorso giorni meravigliosi in casa. L'alloggio è più che completo, non ci è mancato nulla. Aria condizionata, Wi-Fi, acqua calda, tutto al top. La casa è in ottime condizioni, arredata con cura e molto pulita, sia all'interno che all'esterno. La splendida vista dalla terrazza ci rimarrà a lungo in mente. Gianluca è stato un host perfetto, molto cordiale, sempre disponibile per noi e molto disponibile."
+        },
+        {
+          "name": "Sebi",
+          "date": "2025-08",
+          "translated": true,
+          "text": "Casa super in un'ottima posizione, zona molto bella! Il mare è quasi davanti alla porta (5 minuti a piedi), Villasimius è una bella città, soprattutto la sera con tutta la famiglia, abbiamo anche fatto molte belle escursioni, consiglio per una gita di un giorno: noleggiare la propria barca, abbiamo avuto un'auto a noleggio per 14 giorni (lo consiglio vivamente), ci siamo trovati molto bene in casa, la doccia all'aperto è un punto forte, Gianluca è un padrone di casa super, era sempre disponibile, ci ha anche dato molti consigli su ristoranti ed escursioni. Torneremo senz' altro!!!"
+        },
+        {
+          "name": "Rosemary",
+          "date": "2025-07",
+          "translated": true,
+          "text": "Il nostro soggiorno a Villa Karla è stato meraviglioso. La casa aveva tutto il necessario per un soggiorno confortevole e ci siamo subito sentiti a casa. La vista sul mare dalla proprietà era mozzafiato e tutto in casa funzionava perfettamente, rendendo il nostro soggiorno molto piacevole. La posizione era ideale, con una bella spiaggia a pochi minuti a piedi in un ambiente tranquillo e silenzioso. Abbiamo anche apprezzato l'autobus estivo per la città, che funzionava bene, e il parcheggio intorno alla struttura era semplice, con la possibilità di parcheggio privato. Gianluca è stato cordiale, molto disponibile e accomodante. È sempre stato reattivo e si preoccupa chiaramente di creare un'esperienza fantastica per i suoi ospiti. Siamo partiti con molti bei ricordi e consigliamo vivamente un soggiorno a chiunque cerchi un posto rilassante e bello dove trascorrere del tempo. Avremmo potuto facilmente soggiornare due mesi se ci fosse stata disponibilità e prenoteremmo volentieri di nuovo."
+        },
+        {
+          "name": "Franciska",
+          "date": "2025-07",
+          "translated": true,
+          "text": "Grazie per averci permesso di soggiornare nella tua bellissima casa! Siamo stati benissimo, la casa è ancora meglio che nelle foto, ben ristrutturata con dettagli incantevoli. Grazie anche per tutti i consigli sulla zona!"
+        },
+        {
+          "name": "Stefanie",
+          "date": "2025-06",
+          "translated": true,
+          "text": "All'inizio siamo rimasti molto soddisfatti. La casa corrispondeva alle foto, la vista sul mare è fantastica. Inizialmente avrei dato 4 o 5 stelle e trascurato le tante piccole cose, ma ora vorrei menzionarle, dopo che abbiamo dovuto pagare 250€ (inizialmente 500€!) per una macchia sul piano cottura in vetroceramica, per la quale non possiamo fare nulla. Nella prima metà del nostro soggiorno non c'era Internet. Gianluca ha risolto il problema dopo 5 giorni. Si deve sapere che il parcheggio non appartiene esclusivamente alla casa. In alcuni giorni tutti i posti erano occupati. Il telecomando per l'ingresso/uscita ci è stato consegnato con la batteria scarica. Uscita impossibile, nessun ricambio in casa. Nessun supermercato nelle vicinanze aveva quel tipo di batteria. Ci è costato mezza giornata. In casa non c'erano nemmeno sacchi gialli e quindi abbiamo dovuto andare tre volte al comune, perché i sacchi della spazzatura di solito non vengono dati agli ospiti. È compito del padrone di casa. Durante il giorno molto rumore da parte degli artigiani!"
+        },
+        {
+          "name": "Christoph",
+          "date": "2024-10",
+          "translated": true,
+          "text": "Giardino molto bello con una splendida vista. Proprietà molto ben tenuta. La doccia esterna con acqua calda è perfetta. Il mare è facilmente raggiungibile a piedi in meno di 10 minuti. Padrone di casa molto accomodante. Purtroppo, non c'è una lavastoviglie e l'inventario è un po' datato, ma tutto è pulito e in ordine."
+        },
+        {
+          "name": "Keith",
+          "date": "2024-09",
+          "translated": true,
+          "text": "Tutto come descritto, ma molto di più. Casa favolosa, in una posizione meravigliosa molto vicino a spiagge mozzafiato. Host favolosi che hanno fatto di tutto per rendere la nostra vacanza perfetta, fornendoci informazioni locali sui migliori ristoranti e spiagge. Ci torneremo sicuramente."
+        },
+        {
+          "name": "Mark",
+          "date": "2024-08",
+          "translated": true,
+          "text": "La casa è molto ben attrezzata e situata in una posizione fantastica. Non ci è mancato nulla. La spiaggia è fantastica. La comunicazione con Gianluca e Vale ha funzionato in modo molto semplice ed è stata molto cordiale. L'accoglienza è stata calorosa e ci è stata addolcita con frutta fresca. Grazie e saluti Mark"
+        },
+        {
+          "name": "Benny",
+          "date": "2024-08",
+          "translated": true,
+          "text": "Meraviglioso Airbnb per famiglie con bambini in un tranquillo villaggio vicino a una delle migliori spiagge del sud-est della Sardegna."
+        },
+        {
+          "name": "Maria",
+          "date": "2024-07",
+          "translated": true,
+          "text": "Gianluca e Valentina sono stati degli host fantastici. Siamo stati accolti da Valentina all'alloggio. È stato un bel gesto preparare per noi un piatto con frutta come rinfresco al nostro arrivo. La casa era stupenda ed è perfetta per una vacanza in famiglia. Il fatto che avesse l'aria condizionata è stato anche un grande vantaggio, perché a luglio fa piuttosto caldo in Sardegna. Ci è piaciuto molto sederci sulla terrazza e godere la splendida vista sul mare aperto. La spiaggia era molto vicina e l'host ci ha gentilmente offerto di usare gli ombrelloni e le coperte della casa per la spiaggia. Valentina è stata super reattiva e ha risposto rapidamente ogni volta che avevamo bisogno di qualcosa o avevamo una domanda. Consigliamo vivamente questa casa a chiunque vada in Sardegna per una vacanza al mare in famiglia!"
+        },
+        {
+          "name": "Tabea",
+          "date": "2024-07",
+          "translated": true,
+          "text": "Gianluca e la sua famiglia sono molto simpatici e disponibili. La casa è molto bella, arredata con stile, perfettamente attrezzata e molto pulita, ci siamo subito sentiti a casa. La vista dalla casa sul mare è meravigliosa. La spiaggia è a 5-10 minuti a piedi giù per una scaletta. Sa Ruxi è il più bello posto nel sud della Sardegna, consigliato al 100%! Grazie mille Gianluca!"
+        },
+        {
+          "name": "Steef",
+          "date": "2024-06",
+          "translated": true,
+          "text": "Abbiamo soggiornato a casa di Gianluca nella prima settimana di giugno. È stato davvero bello avere una spiaggia tranquilla a pochi passi! Gianluca è stato super disponibile e premuroso, ci ha fatto sentire subito a nostro agio, come a casa. La casa è ben progettata e la vista è fantastica!"
+        },
+        {
+          "name": "Dieter",
+          "date": "2023-09",
+          "translated": true,
+          "text": "La comunicazione con Gianluca è stata eccellente, ha risposto prontamente a qualsiasi domanda. Il check-in è stato senza problemi, anche la richiesta di un late check-out è stata soddisfatta. La casa è come descritto. Tuttavia, ci sono alcune scale ripide in casa che non sono visibili nelle foto. Per le persone con disabilità fisiche questo potrebbe essere problematico. In caso di dubbi contattate Gianluca, vi aiuterà. L'insediamento si trova in una zona recintata che consente l'accesso solo alle persone autorizzate. Un telecomando per questa barriera verrà consegnato all'arrivo. In questo modo è possibile aprire anche la barriera per l'accesso alla spiaggia. La spiaggia è facilmente raggiungibile anche tramite scale (155) e un sottopassaggio. Tra l'altro, una delle più belle spiagge della zona e ottima per lo snorkeling! Ci siamo trovati molto bene e vorremmo prenotare di nuovo. Grazie Gianluca!"
+        },
+        {
+          "name": "Viola",
+          "date": "2023-08",
+          "translated": true,
+          "text": "La casa nel residence gode di una fantastica vista sul mare, che dista solo 10 minuti a piedi. All'esterno ci sono molti punti ombreggiati e soleggiati, e le camere da letto sono dotate di ottime zanzariere. La spiaggia con quattro piccole baie è ideale per nuotare e fare passeggiate sulla spiaggia. Gianluca è un host affascinante e molto disponibile che ha sempre risposto rapidamente alle domande e ci ha fornito molti consigli sulla zona e sui ristoranti. Il servizio è stato eccellente."
+        },
+        {
+          "name": "Kjersti",
+          "date": "2023-07",
+          "translated": true,
+          "text": "Casa incantevole in una bella posizione vicino a una spiaggia eccellente. Ci è piaciuto molto il tempo trascorso qui! La casa è spaziosa e pulita. L'area esterna è davvero bella, con una terrazza con splendida vista e ombra. C'è anche una doccia esterna, perfetta da usare dopo una giornata in spiaggia. Gianluca è un host molto gentile e disponibile. Consigliatissimo!"
+        },
+        {
+          "name": "Nathanael",
+          "date": "2023-06",
+          "translated": true,
+          "text": "Questa casa ha davvero stile. C'è tutto, non manca nulla. La posizione è ottima, la spiaggia proprio sotto è molto bella. Lo si può consigliare senza riserve."
+        },
+        {
+          "name": "Fleur",
+          "date": "2020-08",
+          "translated": true,
+          "text": "Fantastiche viste sul mare, graziosa casa di famiglia con uno spazio esterno fantastico e aria condizionata efficiente, in una posizione davvero ottima. A pochi passi da un'ottima spiaggia locale. La casa si trova in una cornice davvero graziosa ed era tranquilla e rilassante. Ci è piaciuta tantissimo!"
+        },
+        {
+          "name": "Georg",
+          "date": "2020-07",
+          "translated": true,
+          "text": "Abbiamo trascorso una piacevolissima vacanza in un fantastico appartamento con molto spazio e una magnifica vista sul mare. Abbiamo apprezzato particolarmente la posizione, la tranquillità, le tre stanze, il barbecue, la doccia esterna e l'ampia terrazza coperta con vista sul mare. In auto si possono raggiungere anche molte spiagge nelle immediate vicinanze. In ogni caso, vorremmo ringraziare di cuore Gianluca e sua madre per l'ospitalità e i buoni consigli e non possiamo che consigliare Villa Karla!"
+        },
+        {
+          "name": "Laura",
+          "date": "2020-07",
+          "translated": false,
+          "text": "Una casa ineccepibile, molto attrezzata, con una vista fantastica e una posizione invidiabile assicurano la possibilità di godere al meglio di spiagge e panorami da favola. Gianluca è un host gentilissimo e disponibile. Raccomandatissimo."
+        }
+      ]
     },
-    "casa_amalfitana": {
+    "OltreMare": {
       "airbnbUrl": "https://www.airbnb.it/rooms/1398704918919973710",
-      "rating": null,
-      "count": null,
-      "reviews": []
+      "rating": 4.93,
+      "count": 28,
+      "reviews": [
+        {
+          "name": "Kenny",
+          "date": "2026-12",
+          "translated": true,
+          "text": "Anche se non nuovissimo, è un appartamento molto bello per due persone. Splendida terrazza con vista magnifica. Zona giorno soleggiata durante tutto il giorno. L'aria condizionata ha funzionato bene per il riscaldamento a dicembre. La posizione è buona, a una distanza ragionevole a piedi dal centro, dal porto turistico e dal centro storico. Fermate dell'autobus a 100-200 m. Gianluca è stato molto disponibile e reattivo."
+        },
+        {
+          "name": "Lisa",
+          "date": "2026-11",
+          "translated": true,
+          "text": "Ottimo soggiorno a casa di Gianluca, Accoglienza, reattività, disponibilità, alloggio pulito, confortevole e conforme alle foto, vista incredibile dal terrazzo, buon rapporto qualità-prezzo. Abbiamo trascorso una fantastica settimana di vacanza con mio marito, lo consiglio vivamente!"
+        },
+        {
+          "name": "Michaël",
+          "date": "2026-10",
+          "translated": true,
+          "text": "Che appartamento incredibilmente bello! La terrazza sul tetto è enorme e i panorami e i tramonti erano magici! La posizione è in un quartiere tranquillo, a due passi dal centro e dalla spiaggia. Perfetto se si desidera essere in posizione centrale e si amano la cultura e la spiaggia. L'appartamento ha tutto ciò di cui hai bisogno, ci siamo stati due settimane ed è stato fantastico! Gianluca è molto proattivo, disponibile e gentile! Questo alloggio è davvero da consigliare! Grazie, Gianluca!"
+        },
+        {
+          "name": "Stéphane",
+          "date": "2026-10",
+          "translated": true,
+          "text": "Abbiamo trascorso un ottimo soggiorno a Cagliari e l'alloggio di Gianluca ha contribuito molto a questo. La terrazza è davvero eccezionale, le attrezzature sono conformi alla descrizione e gli scambi con Gianluca sono sempre cordiali e utili"
+        },
+        {
+          "name": "Onur",
+          "date": "2026-09",
+          "translated": true,
+          "text": "Siamo stati due settimane nell'appartamento di Gianluca e possiamo entrambi consigliare vivamente questo appartamento a tutti, in particolare alle coppie. L'appartamento era molto ben curato e avevamo una buona dotazione di base. La terrazza è stata per noi il punto forte, perché avevamo una vista davvero bella. Inoltre, poiché l'appartamento era molto centrale, siamo riusciti a spostarci molto rapidamente da A a B. Ciò che ci è piaciuto particolarmente è stato il fatto che Gianluca fosse davvero molto ospitale e premuroso. Ci ha chiesto più volte se avevamo bisogno di qualcos'altro e se andava tutto bene. Abbiamo notato solo due piccole cose, ovvero che non c'era il forno e non c'era una normale coperta da letto."
+        },
+        {
+          "name": "Daniel",
+          "date": "2026-08",
+          "translated": true,
+          "text": "Abbiamo apprezzato molto il nostro soggiorno in questo appartamento. Per tre adulti è piuttosto piccola, perché una persona dorme nel soggiorno sul divano letto. Grazie alla grande e bella terrazza sul tetto, tuttavia, questo non ci ha disturbato affatto. Da lì si possono ammirare splendidi tramonti. L'appartamento offre tutto ciò che serve per un piacevole soggiorno. Il bagno, piuttosto grande, ha una doccia con un'ottima pressione dell'acqua. La cucina è abbastanza ben attrezzata, quindi abbiamo cucinato da soli piatti semplici. Nelle immediate vicinanze ci sono negozi. Anche parcheggiare la nostra auto a noleggio è stato semplice, perché abbiamo trovato facilmente un posto auto in strada. Un grazie di cuore al nostro padrone di casa Gianluca! È molto gentile, attento e disponibile e ha sempre risposto rapidamente alle nostre richieste. Ha contribuito a rendere la nostra vacanza un'esperienza indimenticabile."
+        },
+        {
+          "name": "Silke",
+          "date": "2026-08",
+          "translated": true,
+          "text": "Gentile Gianluca, Grazie mille per il fantastico soggiorno che abbiamo potuto trascorrere da te. Ci è piaciuto molto 😊"
+        },
+        {
+          "name": "Abdelazize",
+          "date": "2026-08",
+          "translated": true,
+          "text": "Abbiamo trascorso un ottimo soggiorno in questo appartamento. Gianluca è un host molto cordiale, accogliente e caloroso. Ci ha riservato piccole attenzioni che ci hanno particolarmente colpito. Inoltre, è sempre disponibile e reattivo quando avevamo una domanda. L'appartamento è molto pulito, luminoso, comodo e perfettamente attrezzato. Tutto è pronto per un piacevole soggiorno, compresi teli mare e ombrelloni. Si trova in una zona molto tranquilla e pulita, a pochi minuti dal centro città e dal porto turistico. Abbiamo particolarmente apprezzato la terrazza, che è davvero eccezionale. È un posto molto piacevole per rilassarsi la sera e godersi la splendida vista sul mare. Un altro aspetto molto pratico: il parcheggio gratuito proprio sotto l'alloggio, con posti facili da trovare. L’edificio ha anche l'ascensore. Consigliamo vivamente questo appartamento e ringraziamo ancora Gianluca per la sua accoglienza."
+        },
+        {
+          "name": "David",
+          "date": "2026-07",
+          "translated": true,
+          "text": "Da dove cominciare...? L'alloggio è eccezionale con una terrazza eccezionale e una splendida vista. Il posto è tranquillo e vicino a tutto... spiaggia, centro, ristorante. Se non si è in auto, la rete di autobus è davvero ottima. Gianluca è un host fantastico, davvero fantastico. Accogliente, gentile e sempre disponibile. Sinceramente, partire è stato difficile. Lo consiglio più che vivamente!!! Grazie ancora a te Gianluca e a presto 😊"
+        },
+        {
+          "name": "Emil",
+          "date": "2026-07",
+          "translated": true,
+          "text": "Un appartamento bello e pulito con una fantastica terrazza sul tetto"
+        },
+        {
+          "name": "Albert",
+          "date": "2026-06",
+          "translated": true,
+          "text": "Siamo stati ospiti di Gianluca dal 29/05 al 08/06/2026. L'attico al 5° piano è molto spazioso e offre tutto ciò di cui io e mia moglie avevamo bisogno in termini di spazio. Inoltre, c'è una terrazza sul tetto molto grande con una vista elegante sulla città. Siamo riusciti a parcheggiare la nostra auto a noleggio in strada senza problemi. L'arredamento è moderno, il soggiorno e la camera da letto sono dotati ciascuno di un condizionatore. Nelle immediate vicinanze sono presenti mercati per lo shopping e vari ristoranti. Di conseguenza, abbiamo fatto colazione solo nell'appartamento. Gianluca, come padrone di casa, è un host molto gentile, interessato e disponibile, proprio come si desidera in una città straniera. Si è subito interessato alle nostre preoccupazioni e ai desideri e non abbiamo nulla di cui lamentarci. Al contrario. E quindi possiamo consigliare vivamente Gianluca a ogni visitatore della città di Cagliari."
+        },
+        {
+          "name": "Emmanuel",
+          "date": "2026-05",
+          "translated": true,
+          "text": "posizione top, collegamento autobus ottimo."
+        },
+        {
+          "name": "Cosima",
+          "date": "2026-04",
+          "translated": true,
+          "text": "Appartamento molto bello in una buona posizione. Il centro di Cagliari è facilmente raggiungibile da qui in autobus o in auto. A piedi si raggiunge rapidamente il porto, dove si trovano alcuni piccoli locali. La vista dal soggiorno e dalla terrazza sul tetto è davvero unica. Ci siamo trovati molto bene e ci torneremmo in qualsiasi momento. Gianluca è un host disponibilissimo che ha risposto molto rapidamente a tutte le mie domande e ci ha sempre fornito assistenza. Posso solo consigliare questo alloggio!"
+        },
+        {
+          "name": "Clara Märta Lilli",
+          "date": "2026-04",
+          "translated": true,
+          "text": "Vista mozzafiato e casa fantastica!🤩"
+        },
+        {
+          "name": "Henk",
+          "date": "2026-04",
+          "translated": true,
+          "text": "Straordinaria terrazza con vista su Cagliari, sul mare, sulle imbarcazioni e sui fenicotteri in volo!"
+        },
+        {
+          "name": "Nicolas",
+          "date": "2025-10",
+          "translated": true,
+          "text": "Siamo stati molto contenti dell'alloggio. Il balcone è il grande punto forte dell'appartamento. Gianluca è un ottimo host e molto accomodante. È sempre reperibile. Abbiamo anche avuto la situazione che un paio d'ore prima del nostro arrivo l'ascensore non funzionava e Gianluca si è offerto di aiutarci con i bagagli e ci ha persino preparato del cibo fatto in casa. Ci è piaciuto molto. Quando siamo arrivati, l'ascensore funzionava di nuovo. Possiamo solo consigliare l'appartamento e Gianluca come host."
+        },
+        {
+          "name": "Albane",
+          "date": "2025-10",
+          "translated": true,
+          "text": "Un alloggio ben posizionato tra il mare e il centro della città in una zona tranquilla e vicina ai servizi. Gianluca è disponibile se necessario per accompagnarci durante il nostro soggiorno in caso di domande, mancanze o altro. Ci torneremo con piacere."
+        },
+        {
+          "name": "Johannes",
+          "date": "2025-09",
+          "translated": true,
+          "text": "Gianluca è un ottimo host. Sempre cordiale e disponibile. L'appartamento è fantastico. Una particolarità speciale è la vista ❤️"
+        },
+        {
+          "name": "Christina",
+          "date": "2025-09",
+          "translated": true,
+          "text": "Abbiamo trascorso una settimana nell'appartamento, siamo rimasti molto soddisfatti, Gianluca era sempre disponibile e presente, consigliamo volentieri l'appartamento :)"
+        },
+        {
+          "name": "Teresa",
+          "date": "2025-08",
+          "translated": true,
+          "text": "Ci siamo trovati subito bene nell'appartamento ben attrezzato. La comunicazione con Gianluca è stata semplice e piacevole, ha sempre avuto una risposta a tutte le domande e le preoccupazioni. La posizione era buona, con l'auto si potevano raggiungere facilmente le spiagge vicine e la città."
+        },
+        {
+          "name": "Timm",
+          "date": "2025-06",
+          "translated": true,
+          "text": "Il nostro soggiorno è stato fantastico. È stato semplicissimo comunicare con Gianluca e l'alloggio era esattamente come indicato. Gianluca è stato anche in grado di darci molti consigli. Ci torneremo volentieri. ☺️"
+        },
+        {
+          "name": "Filippo",
+          "date": "2025-06",
+          "translated": true,
+          "text": "Siamo venuti a lavorare da remoto e tutto è stato perfetto. Il wifi funzionava bene, la cucina era completamente attrezzata. Il tetto è super bello, con una vista incredibile e un sacco di spazio. Accanto alla casa c'è una stazione degli autobus che ti porta ovunque tu abbia bisogno. Comunicazione con l'host senza intoppi. Consiglio vivamente questo posto per una vacanza rilassante o un'esperienza di smart working."
+        },
+        {
+          "name": "Camille",
+          "date": "2025-05",
+          "translated": true,
+          "text": "Ci siamo trovati molto bene nell'alloggio di Gianluca. La vista dal balcone sulla baia è stata il nostro highlight personale. L'appartamento era molto pulito e Gianluca ha sempre risposto immediatamente alle nostre domande. Tutto sommato, siamo rimasti estremamente soddisfatti e non esiteremo a prenotare di nuovo questo alloggio per un altro soggiorno a Cagliari."
+        },
+        {
+          "name": "Matteo",
+          "date": "2025-04",
+          "translated": false,
+          "text": "Gianluca é stato molto disponibile per consigliarci luoghi da visitare a Cagliari e ristoranti da provare. L'alloggio é molto carino, con una bellissima vista mare che ci ha permesso di goderci una serata stupenda nella sua terrazza. super consigliata. A presto !"
+        }
+      ]
     }
   }
 }

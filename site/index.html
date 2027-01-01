@@ -1304,6 +1304,13 @@
             margin: 0;
         }
 
+        .review-translated {
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #999;
+        }
+
         .reviews-airbnb-link {
             display: inline-block;
             margin-top: 1rem;
@@ -1409,6 +1416,17 @@
         .price-amount span {
             font-size: 0.6em;
             font-weight: 400;
+        }
+
+        .discount-note {
+            margin: 0.35rem 0 0;
+            font-size: 0.85rem;
+            color: #806735;
+            font-weight: 600;
+        }
+
+        .discount-note[hidden] {
+            display: none;
         }
         
         .btn-booking {
@@ -2039,6 +2057,10 @@
                             <span class="info-label" data-i18n="ui.minStay">Soggiorno minimo:</span>
                             <span id="minimumStayInfo">3 notti</span>
                         </div>
+                        <div class="info-item" id="longStayInfoItem" hidden>
+                            <span class="info-label" data-i18n="ui.longStayDiscount">Sconto soggiorni lunghi:</span>
+                            <span id="longStayInfo"></span>
+                        </div>
                         <div class="calendar-legend">
                             <div class="legend-item">
                                 <span class="legend-color available"></span>
@@ -2058,6 +2080,7 @@
                 <div class="price-info">
                     <h4 data-i18n="ui.pricePerNightFrom">Prezzo per notte, da</h4>
                     <div class="price-amount">€<span id="modalPrice">0</span></div>
+                    <p class="discount-note" id="modalDiscountNote" hidden></p>
                 </div>
                 <button class="btn-booking" data-i18n="ui.bookNow" onclick="bookingAction()">Invia richiesta</button>
             </div>
@@ -2153,6 +2176,10 @@
                             <span data-i18n="ui.averageNight">Prezzo medio per notte:</span>
                             <strong>€<span id="summaryPricePerNight">0</span></strong>
                         </div>
+                        <div class="booking-summary-item" id="summaryDiscountRow" hidden>
+                            <span id="summaryDiscountLabel"></span>
+                            <strong>-€<span id="summaryDiscount">0</span></strong>
+                        </div>
                         <div class="booking-summary-total">
                             <span data-i18n="ui.total">Totale:</span>
                             <span>€<span id="summaryTotal">0</span></span>
@@ -2236,11 +2263,13 @@
                         ...property,
                         price: bookingProperty.base_nightly_price,
                         minimumStay: bookingProperty.minimum_stay,
-                        maximumStay: bookingProperty.maximum_stay
+                        maximumStay: bookingProperty.maximum_stay,
+                        longStayMinNights: bookingProperty.long_stay_min_nights ?? null,
+                        longStayDiscountPercent: bookingProperty.long_stay_discount_percent ?? 0
                     };
-                    // Cards show the cheapest bookable night, not the base price
+                    // price stays the base nightly rate (fallback for quotes); fromPrice is the lowest bookable rate shown on cards
                     const upcoming = getUpcomingAvailability(liveProperty);
-                    return { ...liveProperty, price: upcoming.minPrice ?? liveProperty.price };
+                    return { ...liveProperty, fromPrice: upcoming.minPrice ?? liveProperty.price };
                 });
             }
             return localizedProperties;
@@ -2437,7 +2466,7 @@
                                     <div class="feature-value">${window.GuttiHouseI18n.translate(prop.bathrooms === 1 ? 'ui.cardBathroom' : 'ui.cardBathrooms', { count: prop.bathrooms })}</div>
                                 </div>
                             </div>
-                            <div class="property-price"><span style="font-size: 0.6em; font-weight: 400;">${window.GuttiHouseI18n.translate('ui.priceFrom')} </span>${window.GuttiHouseI18n.formatNumber(prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.GuttiHouseI18n.translate('ui.nightUnit')}</span></div>
+                            <div class="property-price"><span style="font-size: 0.6em; font-weight: 400;">${window.GuttiHouseI18n.translate('ui.priceFrom')} </span>${window.GuttiHouseI18n.formatNumber(prop.fromPrice ?? prop.price, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}<span style="font-size: 0.6em; font-weight: 400;">/${window.GuttiHouseI18n.translate('ui.nightUnit')}</span></div>
                             <button class="btn btn-view" onclick="openModalWithoutPropagation(event, '${prop.id}')">${window.GuttiHouseI18n.translate('ui.details')}</button>
                         </div>
                     </div>
@@ -2456,7 +2485,7 @@
             const filtered = allProperties.filter(prop => {
                 const locationMatch = !location || (prop.areas || [prop.region]).includes(location);
                 const guestsMatch = guests === 0 || prop.guests >= guests;
-                const priceMatch = prop.price <= maxPrice;
+                const priceMatch = (prop.fromPrice ?? prop.price) <= maxPrice;
                 const bedroomsMatch = bedrooms === 0 || prop.bedrooms >= bedrooms;
 
                 return locationMatch && guestsMatch && priceMatch && bedroomsMatch;
@@ -2536,9 +2565,18 @@
             const mapQuery = `${coords[0].trim()},${coords[1].trim()}`;
             mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
             
-            // Price: the cheapest upcoming available night, calendar opens on the first available month
+            // Price: the lowest bookable rate (long-stay discount included), calendar opens on the first available month
             const upcoming = getUpcomingAvailability(property);
             document.getElementById('modalPrice').textContent = window.GuttiHouseI18n.formatNumber(upcoming.minPrice ?? property.price);
+            const hasDiscount = property.longStayDiscountPercent > 0 && property.longStayMinNights;
+            const discountText = hasDiscount
+                ? window.GuttiHouseI18n.translate('ui.longStayDiscountText', { percent: property.longStayDiscountPercent, nights: property.longStayMinNights })
+                : '';
+            const discountNote = document.getElementById('modalDiscountNote');
+            discountNote.textContent = discountText;
+            discountNote.hidden = !hasDiscount;
+            document.getElementById('longStayInfo').textContent = discountText;
+            document.getElementById('longStayInfoItem').hidden = !hasDiscount;
             
             // Minimum Stay
             document.getElementById('minimumStayInfo').textContent = `${property.minimumStay || 3} ${window.GuttiHouseI18n.translate('ui.nights')}`;
@@ -2626,6 +2664,12 @@
                 text.textContent = review.text || '';
 
                 card.append(author, date, text);
+                if (review.translated) {
+                    const note = document.createElement('div');
+                    note.className = 'review-translated';
+                    note.textContent = window.GuttiHouseI18n.translate('ui.reviewTranslated');
+                    card.appendChild(note);
+                }
                 list.appendChild(card);
             });
 
@@ -2683,15 +2727,34 @@
             return end;
         }
 
+        // Quote for a stay: sum of nightly prices minus the long-stay discount when it applies
+        function getStayQuote(property, checkInDate, nights) {
+            let subtotal = 0;
+            for (let i = 0; i < nights; i++) {
+                const currentDate = new Date(checkInDate);
+                currentDate.setDate(currentDate.getDate() + i);
+                subtotal += getPriceForDate(property.id, currentDate.toISOString().split('T')[0]);
+            }
+            const percent = property.longStayDiscountPercent || 0;
+            const discountApplies = percent > 0 && property.longStayMinNights && nights >= property.longStayMinNights;
+            const discountAmount = discountApplies ? Math.round(subtotal * percent / 100) : 0;
+            return { subtotal, percent: discountApplies ? percent : 0, discountAmount, total: subtotal - discountAmount };
+        }
+
         // Scans the booking window for the first bookable period (free for at least the minimum stay)
-        // and the cheapest night inside the bookable periods
+        // and the lowest nightly rate obtainable there, including the long-stay discount
         function getUpcomingAvailability(property) {
+            const basePrice = property.price;
             const pricedNights = Array.isArray(liveBookingData?.dailyPrices)
                 ? new Map(liveBookingData.dailyPrices
                     .filter(item => item.property_id === property.id)
                     .map(item => [item.night_date, item.nightly_price]))
                 : null;
             const minimumStay = property.minimumStay || 3;
+            const discountPercent = property.longStayDiscountPercent || 0;
+            const discountWindow = discountPercent > 0 && property.longStayMinNights
+                ? Math.max(property.longStayMinNights, minimumStay)
+                : 0;
             const day = new Date();
             day.setHours(0, 0, 0, 0);
             const windowEnd = getBookingWindowEnd();
@@ -2699,12 +2762,23 @@
             let minPrice = null;
             let freeRun = [];
 
+            const considerPrice = price => {
+                if (price != null && (minPrice === null || price < minPrice)) minPrice = price;
+            };
+
             const closeRun = () => {
                 if (freeRun.length >= minimumStay) {
                     if (!firstAvailable) firstAvailable = freeRun[0].date;
-                    freeRun.forEach(night => {
-                        if (night.price != null && (minPrice === null || night.price < minPrice)) minPrice = night.price;
-                    });
+                    freeRun.forEach(night => considerPrice(night.price));
+
+                    if (discountWindow && freeRun.length >= discountWindow) {
+                        let windowSum = freeRun.slice(0, discountWindow).reduce((sum, night) => sum + night.price, 0);
+                        considerPrice(Math.round(windowSum / discountWindow * (100 - discountPercent) / 100));
+                        for (let i = discountWindow; i < freeRun.length; i++) {
+                            windowSum += freeRun[i].price - freeRun[i - discountWindow].price;
+                            considerPrice(Math.round(windowSum / discountWindow * (100 - discountPercent) / 100));
+                        }
+                    }
                 }
                 freeRun = [];
             };
@@ -2716,7 +2790,7 @@
                     : isDateInAvailablePeriods(day, property.availablePeriods);
 
                 if (isAvailable) {
-                    const price = pricedNights ? pricedNights.get(dateString) : getPriceForDate(property.id, dateString);
+                    const price = pricedNights ? (pricedNights.get(dateString) ?? basePrice) : getPriceForDate(property.id, dateString);
                     freeRun.push({ date: new Date(day), price });
                 } else {
                     closeRun();
@@ -2971,6 +3045,7 @@
             
             // Reset form
             document.getElementById('bookingForm').reset();
+            document.getElementById('summaryDiscountRow').hidden = true;
             document.getElementById('summaryNights').textContent = '-';
             document.getElementById('summaryPricePerNight').textContent = '0';
             document.getElementById('summaryTotal').textContent = '0';
@@ -3007,6 +3082,7 @@
             document.getElementById('summaryCheckOut').textContent = window.GuttiHouseI18n.formatDate(checkOutDate) || '-';
 
             if (!checkInDate || !checkOutDate) {
+                document.getElementById('summaryDiscountRow').hidden = true;
                 document.getElementById('summaryNights').textContent = '-';
                 document.getElementById('summaryPricePerNight').textContent = '0';
                 document.getElementById('summaryTotal').textContent = '0';
@@ -3017,6 +3093,7 @@
             const checkOut = new Date(checkOutDate);
 
             if (checkOut <= checkIn) {
+                document.getElementById('summaryDiscountRow').hidden = true;
                 document.getElementById('summaryNights').textContent = '-';
                 document.getElementById('summaryPricePerNight').textContent = '0';
                 document.getElementById('summaryTotal').textContent = '0';
@@ -3026,17 +3103,17 @@
             // Calcola le notti
             const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
             
-            // Calcola il prezzo medio per notte considerando le variazioni stagionali
-            let totalPrice = 0;
-            for (let i = 0; i < nights; i++) {
-                const currentDate = new Date(checkIn);
-                currentDate.setDate(currentDate.getDate() + i);
-                const dateStr = currentDate.toISOString().split('T')[0];
-                const dayPrice = getPriceForDate(currentBookingProperty.id, dateStr);
-                totalPrice += dayPrice;
-            }
-            
+            // Prezzo per le notti richieste (variazioni stagionali) meno l'eventuale sconto soggiorni lunghi
+            const quote = getStayQuote(currentBookingProperty, checkIn, nights);
+            const totalPrice = quote.total;
             const averagePrice = Math.round(totalPrice / nights);
+
+            const discountRow = document.getElementById('summaryDiscountRow');
+            discountRow.hidden = !quote.percent;
+            if (quote.percent) {
+                document.getElementById('summaryDiscountLabel').textContent = window.GuttiHouseI18n.translate('ui.longStayDiscountLine', { percent: quote.percent });
+                document.getElementById('summaryDiscount').textContent = window.GuttiHouseI18n.formatNumber(quote.discountAmount);
+            }
 
             document.getElementById('summaryNights').textContent = nights;
             document.getElementById('summaryPricePerNight').textContent = window.GuttiHouseI18n.formatNumber(averagePrice);
@@ -3093,15 +3170,9 @@
                 return;
             }
 
-            // Calcola il prezzo totale
-            let totalPrice = 0;
-            for (let i = 0; i < nights; i++) {
-                const currentDate = new Date(checkIn);
-                currentDate.setDate(currentDate.getDate() + i);
-                const dateStr = currentDate.toISOString().split('T')[0];
-                const dayPrice = getPriceForDate(currentBookingProperty.id, dateStr);
-                totalPrice += dayPrice;
-            }
+            // Calcola il prezzo totale, con lo sconto soggiorni lunghi se previsto
+            const quote = getStayQuote(currentBookingProperty, checkIn, nights);
+            const totalPrice = quote.total;
 
             try {
                 // Disabilita il pulsante durante l'invio
@@ -3121,7 +3192,9 @@
                     check_out: window.GuttiHouseI18n.formatDate(checkOutDate),
                     nights: nights,
                     total_price: window.GuttiHouseI18n.formatNumber(totalPrice, { style: 'currency', currency: 'EUR' }),
-                    guest_message: guestMessage
+                    guest_message: quote.percent
+                        ? `${guestMessage}\n\n[Sconto soggiorni lunghi ${quote.percent}% incluso nel totale: -${quote.discountAmount} EUR]`.trim()
+                        : guestMessage
                 };
 
                 // Invia l'email

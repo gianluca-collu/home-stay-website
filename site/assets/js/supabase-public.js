@@ -7,11 +7,16 @@
         if (!client) return { configured: false };
 
         try {
-            const [properties, dailyPrices, unavailable] = await Promise.all([
-                client.from('booking_properties').select('id, base_nightly_price, minimum_stay, maximum_stay'),
+            // Falls back to the legacy columns if the long-stay discount migration has not been applied yet
+            let propertiesQuery = await client.from('booking_properties').select('id, base_nightly_price, minimum_stay, maximum_stay, long_stay_min_nights, long_stay_discount_percent');
+            if (propertiesQuery.error) {
+                propertiesQuery = await client.from('booking_properties').select('id, base_nightly_price, minimum_stay, maximum_stay');
+            }
+            const [dailyPrices, unavailable] = await Promise.all([
                 client.from('nightly_prices').select('property_id, night_date, nightly_price'),
                 client.from('public_unavailable_periods').select('property_id, start_date, end_date')
             ]);
+            const properties = propertiesQuery;
             const failed = [properties, dailyPrices, unavailable].find(result => result.error);
             if (failed) throw failed.error;
 

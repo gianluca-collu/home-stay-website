@@ -16,6 +16,8 @@
         basePrice: document.getElementById('basePrice'),
         minimumStay: document.getElementById('minimumStay'),
         maximumStay: document.getElementById('maximumStay'),
+        longStayMinNights: document.getElementById('longStayMinNights'),
+        longStayDiscountPercent: document.getElementById('longStayDiscountPercent'),
         calendar: document.getElementById('adminCalendar'),
         calendarMonth: document.getElementById('calendarMonth'),
         previousMonth: document.getElementById('previousMonth'),
@@ -260,6 +262,8 @@
         elements.basePrice.value = property.base_nightly_price;
         elements.minimumStay.value = property.minimum_stay;
         elements.maximumStay.value = property.maximum_stay ?? '';
+        elements.longStayMinNights.value = property.long_stay_min_nights ?? '';
+        elements.longStayDiscountPercent.value = property.long_stay_discount_percent ?? 0;
 
         const [pricesResult, blocksResult, bookingsResult] = await Promise.all([
             client.from('nightly_prices').select('night_date, nightly_price').eq('property_id', currentPropertyId).order('night_date'),
@@ -293,10 +297,18 @@
             throw new Error('Questo account non ha i permessi di amministratore.');
         }
 
-        const { data, error: propertyError } = await client
+        let propertyQuery = await client
             .from('booking_properties')
-            .select('id, title, base_nightly_price, minimum_stay, maximum_stay')
+            .select('id, title, base_nightly_price, minimum_stay, maximum_stay, long_stay_min_nights, long_stay_discount_percent')
             .order('title');
+        // Legacy columns only, if the long-stay discount migration has not been applied yet
+        if (propertyQuery.error) {
+            propertyQuery = await client
+                .from('booking_properties')
+                .select('id, title, base_nightly_price, minimum_stay, maximum_stay')
+                .order('title');
+        }
+        const { data, error: propertyError } = propertyQuery;
         if (propertyError) throw propertyError;
         if (!data.length) throw new Error('Non sono state configurate proprieta.');
 
@@ -465,21 +477,36 @@
         const basePrice = Number(elements.basePrice.value);
         const minimumStay = Number(elements.minimumStay.value);
         const maximumStay = elements.maximumStay.value === '' ? null : Number(elements.maximumStay.value);
+        const longStayDiscountPercent = Number(elements.longStayDiscountPercent.value || 0);
+        const longStayMinNights = longStayDiscountPercent > 0 && elements.longStayMinNights.value !== ''
+            ? Number(elements.longStayMinNights.value)
+            : null;
         if (maximumStay !== null && maximumStay < minimumStay) {
             showNotice('Il soggiorno massimo non può essere inferiore al minimo.', 'error');
             return;
         }
-        const { error } = await client.from('booking_properties').update({
+        if (longStayDiscountPercent > 0 && longStayMinNights === null) {
+            showNotice('Indica da quante notti vale lo sconto.', 'error');
+            return;
+        }
+        if (longStayDiscountPercent < 0 || longStayDiscountPercent > 90) {
+            showNotice('Lo sconto deve essere compreso tra 0 e 90%.', 'error');
+            return;
+        }
+        const updates = {
             base_nightly_price: basePrice,
             minimum_stay: minimumStay,
-            maximum_stay: maximumStay
-        }).eq('id', currentPropertyId);
+            maximum_stay: maximumStay,
+            long_stay_min_nights: longStayMinNights,
+            long_stay_discount_percent: longStayDiscountPercent
+        };
+        const { error } = await client.from('booking_properties').update(updates).eq('id', currentPropertyId);
         if (error) {
             showNotice(error.message, 'error');
             return;
         }
         properties = properties.map(property => property.id === currentPropertyId
-            ? { ...property, base_nightly_price: basePrice, minimum_stay: minimumStay, maximum_stay: maximumStay }
+            ? { ...property, ...updates }
             : property);
         await refreshPropertyData('Impostazioni salvate.');
     });

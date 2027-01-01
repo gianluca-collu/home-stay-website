@@ -5,13 +5,19 @@ create table if not exists public.booking_properties (
     title text not null,
     base_nightly_price integer not null default 0 check (base_nightly_price >= 0),
     minimum_stay integer not null default 1 check (minimum_stay > 0),
-    maximum_stay integer check (maximum_stay is null or maximum_stay >= minimum_stay)
+    maximum_stay integer check (maximum_stay is null or maximum_stay >= minimum_stay),
+    long_stay_min_nights integer check (long_stay_min_nights is null or long_stay_min_nights > 0),
+    long_stay_discount_percent integer not null default 0 check (long_stay_discount_percent between 0 and 90)
 );
+
+alter table public.booking_properties
+    add column if not exists long_stay_min_nights integer check (long_stay_min_nights is null or long_stay_min_nights > 0),
+    add column if not exists long_stay_discount_percent integer not null default 0 check (long_stay_discount_percent between 0 and 90);
 
 insert into public.booking_properties (id, title, base_nightly_price, minimum_stay)
 values
     ('Villa Karla', 'Villa Karla', 2500, 3),
-    ('casa_amalfitana', 'Oltre Mare', 1800, 4)
+    ('OltreMare', 'Oltre Mare', 1800, 4)
 on conflict (id) do update
 set title = excluded.title;
 
